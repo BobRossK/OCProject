@@ -1,0 +1,18 @@
+Aufgabensturm, Prototyp 1 (09.12.2026)
+
+Hochladen
+  Die vier Dateien in den Ordner /tower auf dem Webspace legen:
+  index.html (iPads), wand.html (Beamer), api.php (Austausch), LIESMICH.txt.
+  Die Seite braucht https (wegen Mikrofon) und PHP.
+  Test: https://obergunzburg.de/tower/api.php?a=ping zeigt {"ok":1,...}.
+  Der Ordner "data" entsteht von selbst und muss beschreibbar sein.
+
+Ablauf
+  Beamer:  obergunzburg.de/tower/wand.html öffnen. Die Wand zeigt einen dreistelligen Code.
+  iPads:   obergunzburg.de/tower öffnen, Code eintippen, Mikrofon erlauben, Turm wählen.
+  Start:   Leiste unten an der Wand (wird beim Darüberfahren sichtbar).
+           Start, Pause (auch Leertaste), Weiter (nächstes Level), Lärmgrenze, Ton, Auswertung.
+
+Ohne Server ansehen
+  wand.html?demo zeigt die Wand mit sieben gespielten Türmen.
+  wand.html?lv=3 startet direkt in Level 4 (0 bis 4).

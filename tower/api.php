@@ -46,7 +46,7 @@ if ($a === 'w') {
         $s['wt'] = $now;
         $pl = array();
         foreach ($s['players'] as $slot => $p) {
-            $pl[$slot] = array('db' => $p['db'], 'heat' => $p['heat'], 'mic' => $p['mic'], 'fz' => $p['fz'], 'age' => round($now - $p['seen'], 1));
+            $pl[$slot] = array('db' => $p['db'], 'heat' => $p['heat'], 'mic' => $p['mic'], 'fz' => $p['fz'], 'up' => isset($p['up']) ? $p['up'] : 0, 'wp' => isset($p['wp']) ? $p['wp'] : 'krist', 'age' => round($now - $p['seen'], 1));
         }
         $res['players'] = $pl;
         $res['ev'] = $s['ev'];
@@ -80,7 +80,9 @@ if ($a === 'w') {
                         'db' => isset($in['db']) ? (float)$in['db'] : -90,
                         'heat' => isset($in['heat']) ? (int)$in['heat'] : 0,
                         'mic' => empty($in['mic']) ? 0 : 1,
-                        'fz' => empty($in['fz']) ? 0 : 1
+                        'fz' => empty($in['fz']) ? 0 : 1,
+                        'up' => isset($in['up']) ? max(0, min(5, (int)$in['up'])) : 0,
+                        'wp' => isset($in['wp']) ? preg_replace('/[^a-z]/', '', substr((string)$in['wp'], 0, 8)) : 'krist'
                     );
                     if (isset($in['ev']) && is_array($in['ev'])) {
                         foreach (array_slice($in['ev'], 0, 20) as $e) {

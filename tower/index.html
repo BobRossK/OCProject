@@ -52,6 +52,14 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #ov{position:absolute;inset:0;top:52px;display:none;align-items:center;justify-content:center;text-align:center;font-size:36px;font-weight:800;background:rgba(8,12,24,.88);padding:30px;z-index:5}
 #ov.frozen{background:rgba(70,74,84,.94);color:#cfd3da}
 body.grey #panels{filter:grayscale(1) brightness(.75)}
+#shop{position:absolute;inset:0;top:52px;display:none;flex-direction:column;background:#0d1a17;padding:14px 18px;z-index:6;overflow:auto}
+#shop h2{margin:4px 0 12px;font-size:28px;text-align:center;color:#ffe14d}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#18302a;border:2px solid #2f5a4c;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.card.on{border-color:#ffe14d;background:#27412f}
+.card b{font-size:22px}.card span{font-size:16px;opacity:.85;min-height:40px}.card i{font-size:40px;font-style:normal}
+.card button{margin-top:auto;padding:12px;border-radius:10px;background:#1f8f5a;font-size:19px;font-weight:700}
+.card button:disabled{background:#33423d;opacity:.6}
 </style>
 </head>
 <body>
@@ -78,10 +86,10 @@ body.grey #panels{filter:grayscale(1) brightness(.75)}
     <span id="coins">0 Münzen</span>
     <button class="jk" id="bHint">Tipp<u></u></button>
     <button class="jk" id="bIce">Eis (10)</button>
-    <button class="jk" id="bUp">Stärker</button>
   </div>
   <div id="panels"></div>
   <div id="ov"></div>
+  <div id="shop"><h2>Level geschafft! Euer Laden</h2><div id="cards"></div></div>
 </div>
 
 <script>
@@ -141,6 +149,8 @@ function gen(lv){
 /* ---------- Zustand ---------- */
 let S=null; try{S=JSON.parse(sessionStorage.getItem('tw')||'null')}catch(e){}
 let st={ph:'lobby',lv:0,thr:-20,run:0,iceUsed:false,tarn:0};
+let weapon='krist',owned=['krist'],shopKey='';
+const WP=[['krist','💎','Kristall','Ein gezielter Schuss.',0],['kata','🎃','Kürbis-Katapult','Trifft auch die Geister daneben.',25],['schnee','❄️','Schneeball-Kanone','Macht den Geist langsam.',25],['blitz','⚡','Blitz','Springt auf drei Geister über.',25],['blase','🫧','Seifenblasen','Trägt den Geist ein Stück zurück.',25]];
 let heat=0,coins=0,up=0,shield=false,streak=0,hintHeat=0,broken=0,db=-90,mic=0,loudFor=0,frozenUntil=0,evq=[],lastRun=null,lastLv=-1,lastTarn=0;
 const panels=[];
 
@@ -243,7 +253,16 @@ $('#bHint').onclick=()=>{
   if(hintHeat>=100){broken=3;evq.push({t:'broke'});panels.forEach(p=>{p.showHint=false;render(p)})}
 };
 $('#bIce').onclick=()=>{if(st.iceUsed||coins<10||st.ph!='play')return;coins-=10;evq.push({t:'ice'});st.iceUsed=true};
-$('#bUp').onclick=()=>{const c=8*(up+1);if(coins<c||up>=5)return;coins-=c;up++;evq.push({t:'up'})};
+function renderShop(){
+  const key=[coins,up,weapon,owned.join()].join('|');if(key==shopKey)return;shopKey=key;
+  const box=$('#cards');box.innerHTML='';
+  const card=(icon,name,desc,label,dis,on,fn)=>{const d=document.createElement('div');d.className='card'+(on?' on':'');d.innerHTML=`<i>${icon}</i><b>${name}</b><span>${desc}</span>`;
+    const b=document.createElement('button');b.textContent=label;b.disabled=dis;b.addEventListener('pointerdown',e=>{e.preventDefault();if(!b.disabled)fn()});d.appendChild(b);box.appendChild(d)};
+  const c=8*(up+1);
+  card('⭐','Stärker',`Jeder Treffer wird stärker. Stufe ${up} von 5.`,up>=5?'Höchste Stufe':`Kaufen (${c} Münzen)`,up>=5||coins<c,false,()=>{coins-=c;up++});
+  WP.forEach(([id,icon,name,desc,cost])=>{const has=owned.includes(id),act=weapon==id;
+    card(icon,name,desc,act?'Gewählt':has?'Nehmen':`Kaufen (${cost} Münzen)`,act||(!has&&coins<cost),act,()=>{if(!has){coins-=cost;owned.push(id)}weapon=id})});
+}
 
 let heatDecay=0;
 function loop(){
@@ -261,24 +280,23 @@ function loop(){
   $('#coins').textContent=coins+' Münzen';
   const bh=$('#bHint');bh.disabled=broken>0;bh.firstChild.nodeValue=broken>0?`Tipp kaputt (noch ${broken})`:'Tipp';bh.querySelector('u').style.width=Math.min(100,hintHeat)+'%';
   $('#bIce').disabled=st.iceUsed||coins<10;
-  const bu=$('#bUp');bu.disabled=up>=5||coins<8*(up+1);bu.textContent=up>=5?'Stärker (max)':`Stärker (${8*(up+1)})`;
+  $('#shop').style.display=st.ph=='break'?'flex':'none';if(st.ph=='break')renderShop();
   const ov=$('#ov');let txt='';
   if(st.ph=='lobby')txt='Gleich geht es los.';
   else if(st.ph=='pause')txt='Pause';
-  else if(st.ph=='break')txt='Level geschafft!<br>Jetzt könnt ihr aufrüsten.';
   else if(st.ph=='end')txt='Geschafft!<br>Schaut zur Wand.';
   else if(frozen)txt='Zu laut.<br>Der Turm ist eingefroren.';
   ov.className=frozen&&st.ph=='play'?'frozen':'';
-  ov.style.display=txt?'flex':'none';ov.style.top=st.ph=='break'?'auto':'52px';ov.style.height=st.ph=='break'?'40%':'auto';
+  ov.style.display=txt?'flex':'none';
   if(ov.innerHTML!=txt)ov.innerHTML=txt;
 }
 async function net(){
   const send=evq;evq=[];
   try{
-    const j=await api('p',{room:S.room,slot:S.slot,tok:S.tok,db:Math.round(db*10)/10,heat,mic,fz:Date.now()<frozenUntil?1:0,ev:send});
+    const j=await api('p',{room:S.room,slot:S.slot,tok:S.tok,db:Math.round(db*10)/10,heat,mic,fz:Date.now()<frozenUntil?1:0,up,wp:weapon,ev:send});
     if(j.err){if(j.err=='neu'||j.err=='vergeben'||j.err=='raum'){const r=await api('join',S).catch(()=>({err:1}));if(r.err&&j.err=='raum'){sessionStorage.removeItem('tw');location.reload();return}}}
     else if(j.st){const o=st;st=j.st;
-      if(lastRun!==null&&st.run!=lastRun){heat=0;coins=0;up=0;shield=false;streak=0;hintHeat=0;broken=0;lastTarn=0}
+      if(lastRun!==null&&st.run!=lastRun){weapon='krist';owned=['krist'];heat=0;coins=0;up=0;shield=false;streak=0;hintHeat=0;broken=0;lastTarn=0}
       lastRun=st.run;
       if(st.tarn>lastTarn){coins+=10*(st.tarn-lastTarn)}lastTarn=st.tarn;
       if(st.lv!=lastLv){lastLv=st.lv;panels.forEach(newTask)}

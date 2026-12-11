@@ -33,6 +33,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #panels{flex:1;display:flex;min-height:0}
 .panel{flex:1;display:flex;flex-direction:column;padding:10px 14px;gap:8px;min-width:0;position:relative}
 .panel+.panel{border-left:3px solid #1d2f5c}
+.sd{position:absolute;left:10px;top:6px;font-size:13px;opacity:.45}
 .ctx{font-size:19px;color:#9fc4ff;min-height:24px;text-align:center}
 .q{font-size:34px;font-weight:800;text-align:center;line-height:1.2;min-height:82px;display:flex;align-items:center;justify-content:center}
 .hint{min-height:26px;text-align:center;font-size:19px;color:#ffd76b}
@@ -113,36 +114,36 @@ function hintP(p,G){
 }
 const PSTEP={1:100,5:20,10:10,20:5,25:4,30:10,50:2,75:4};
 function gP(){const p=pick([1,5,10,20,25,30,50,75]);const G=PSTEP[p]*ri(2,p==1?9:p==50?40:12);
-  return{k:'P',pre:'P',steps:[{q:`${p} % von ${G} €`,a:G*p/100,unit:'€',hint:hintP(p,G)}]}}
+  return{k:'P',s:'P'+p,pre:'P',steps:[{q:`${p} % von ${G} €`,a:G*p/100,unit:'€',hint:hintP(p,G)}]}}
 function gG(){const p=pick([5,10,20,25,50]);const G=PSTEP[p]*ri(2,p==50?30:10);const P=G*p/100;
-  return{k:'G',pre:'G',steps:[{q:`${p} % sind ${fmt(P)} €.<br>Wie viel sind 100 %?`,a:G,unit:'€',hint:`${p} % mal ${100/p} = 100 %`}]}}
+  return{k:'G',s:'G'+p,pre:'G',steps:[{q:`${p} % sind ${fmt(P)} €.<br>Wie viel sind 100 %?`,a:G,unit:'€',hint:`${p} % mal ${100/p} = 100 %`}]}}
 function gp(){const pct=pick([10,20,25,30,40,50,75]);const den=100/gcd(pct,100);const G=den*ri(1,den<=2?20:6);const part=G*pct/100;
-  return{k:'p',pre:'p',steps:[{q:`${part} von ${G} ${pick(['Kindern','Losen','Punkten','Äpfeln'])}.<br>Wie viel Prozent?`,a:pct,unit:'%',hint:`${part}/${G} = ${pct/gcd(pct,100)}/${den}`}]}}
+  return{k:'p',s:'p'+pct,pre:'p',steps:[{q:`${part} von ${G} ${pick(['Kindern','Losen','Punkten','Äpfeln'])}.<br>Wie viel Prozent?`,a:pct,unit:'%',hint:`${part}/${G} = ${pct/gcd(pct,100)}/${den}`}]}}
 function gen(lv){
   if(lv==0){const t=ri(0,2);
-    if(t==0){const a=ri(2,9),b=ri(2,9);return{k:'kopf',steps:[{q:`${a} · ${b}`,a:a*b,hint:`${a} · ${b-1} = ${a*(b-1)}, dann + ${a}`}]}}
-    if(t==1){const a=ri(11,59),b=ri(11,40);return{k:'kopf',steps:[{q:`${a} + ${b}`,a:a+b,hint:'Erst die Zehner, dann die Einer.'}]}}
-    const b=ri(11,40),a=b+ri(5,55);return{k:'kopf',steps:[{q:`${a} − ${b}`,a:a-b,hint:'Erst die Zehner, dann die Einer.'}]}}
+    if(t==0){const a=ri(2,9),b=ri(2,9);return{k:'kopf',s:'einmaleins',steps:[{q:`${a} · ${b}`,a:a*b,hint:`${a} · ${b-1} = ${a*(b-1)}, dann + ${a}`}]}}
+    if(t==1){const a=ri(11,59),b=ri(11,40);return{k:'kopf',s:'plus',steps:[{q:`${a} + ${b}`,a:a+b,hint:'Erst die Zehner, dann die Einer.'}]}}
+    const b=ri(11,40),a=b+ri(5,55);return{k:'kopf',s:'minus',steps:[{q:`${a} − ${b}`,a:a-b,hint:'Erst die Zehner, dann die Einer.'}]}}
   if(lv==1){const t=ri(0,5);
-    if(t==0){const n=ri(3,99),f=pick([10,100]);return{k:'stellen',steps:[{q:`${n} · ${f}`,a:n*f,hint:f==10?'Eine Null anhängen.':'Zwei Nullen anhängen.'}]}}
-    if(t==1){const n=ri(2,90),f=pick([10,100]);return{k:'stellen',steps:[{q:`${n*f} : ${f}`,a:n,hint:f==10?'Eine Null streichen.':'Zwei Nullen streichen.'}]}}
-    if(t==2){const n=ri(12,150);return{k:'stellen',steps:[{q:`Verdopple ${n}`,a:2*n,hint:`${n} + ${n}`}]}}
-    if(t==3){const n=2*ri(12,150);return{k:'stellen',steps:[{q:`Halbiere ${n}`,a:n/2,hint:'Erst die Hunderter und Zehner, dann die Einer.'}]}}
-    if(t==4){let n=ri(101,989);if(n%10==0)n+=3;return{k:'stellen',steps:[{q:`Runde ${n} auf Zehner`,a:Math.round(n/10)*10,hint:'Ab 5 wird aufgerundet.'}]}}
-    const a=ri(2,9)*10,b=ri(2,9);return{k:'stellen',steps:[{q:`${a} · ${b}`,a:a*b,hint:`${a/10} · ${b} = ${a/10*b}, dann eine Null anhängen`}]}}
+    if(t==0){const n=ri(3,99),f=pick([10,100]);return{k:'stellen',s:'mal10',steps:[{q:`${n} · ${f}`,a:n*f,hint:f==10?'Eine Null anhängen.':'Zwei Nullen anhängen.'}]}}
+    if(t==1){const n=ri(2,90),f=pick([10,100]);return{k:'stellen',s:'durch10',steps:[{q:`${n*f} : ${f}`,a:n,hint:f==10?'Eine Null streichen.':'Zwei Nullen streichen.'}]}}
+    if(t==2){const n=ri(12,150);return{k:'stellen',s:'doppelt',steps:[{q:`Verdopple ${n}`,a:2*n,hint:`${n} + ${n}`}]}}
+    if(t==3){const n=2*ri(12,150);return{k:'stellen',s:'halb',steps:[{q:`Halbiere ${n}`,a:n/2,hint:'Erst die Hunderter und Zehner, dann die Einer.'}]}}
+    if(t==4){let n=ri(101,989);if(n%10==0)n+=3;return{k:'stellen',s:'runden',steps:[{q:`Runde ${n} auf Zehner`,a:Math.round(n/10)*10,hint:'Ab 5 wird aufgerundet.'}]}}
+    const a=ri(2,9)*10,b=ri(2,9);return{k:'stellen',s:'zehnermal',steps:[{q:`${a} · ${b}`,a:a*b,hint:`${a/10} · ${b} = ${a/10*b}, dann eine Null anhängen`}]}}
   if(lv==2){const t=ri(0,5);
-    if(t==0){const d=pick([2,4,5,10]),m=d*ri(2,20);return{k:'bruch',steps:[{q:`1/${d} von ${m}`,a:m/d,hint:`${m} : ${d}`}]}}
-    if(t==1){const m=4*ri(2,25);return{k:'bruch',steps:[{q:`3/4 von ${m}`,a:m/4*3,hint:`1/4 = ${m/4}, mal 3`}]}}
-    if(t==2){const[a,b]=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[1,10],[3,10]]),f=ri(2,5);return{k:'bruch',steps:[{q:`Kürze: ${a*f}/${b*f} = ?/${b}`,a:a,hint:`Oben und unten durch ${f}`}]}}
-    if(t==3){const n=ri(1,99);return{k:'bruch',steps:[{q:`${n} : 100`,a:n/100,hint:'Komma zwei Stellen nach links.'}]}}
-    if(t==4){const[s,v]=pick([['0,25',25],['0,5',50],['0,75',75],['0,1',10],['0,2',20],['1/4',25],['1/2',50],['1/5',20],['1/10',10],['3/4',75]]);return{k:'bruch',steps:[{q:`${s} = ? %`,a:v,unit:'%',hint:'Erst in Hundertstel umwandeln.'}]}}
-    const a=ri(1,9)+.5,b=pick([2,4,6]);return{k:'bruch',steps:[{q:`${fmt(a)} · ${b}`,a:a*b,hint:`${Math.floor(a)} · ${b} = ${Math.floor(a)*b}, dazu ${b} halbe`}]}}
+    if(t==0){const d=pick([2,4,5,10]),m=d*ri(2,20);return{k:'bruch',s:'bruchteil',steps:[{q:`1/${d} von ${m}`,a:m/d,hint:`${m} : ${d}`}]}}
+    if(t==1){const m=4*ri(2,25);return{k:'bruch',s:'dreiviertel',steps:[{q:`3/4 von ${m}`,a:m/4*3,hint:`1/4 = ${m/4}, mal 3`}]}}
+    if(t==2){const[a,b]=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[1,10],[3,10]]),f=ri(2,5);return{k:'bruch',s:'kuerzen',steps:[{q:`Kürze: ${a*f}/${b*f} = ?/${b}`,a:a,hint:`Oben und unten durch ${f}`}]}}
+    if(t==3){const n=ri(1,99);return{k:'bruch',s:'komma100',steps:[{q:`${n} : 100`,a:n/100,hint:'Komma zwei Stellen nach links.'}]}}
+    if(t==4){const[s,v]=pick([['0,25',25],['0,5',50],['0,75',75],['0,1',10],['0,2',20],['1/4',25],['1/2',50],['1/5',20],['1/10',10],['3/4',75]]);return{k:'bruch',s:'inprozent',steps:[{q:`${s} = ? %`,a:v,unit:'%',hint:'Erst in Hundertstel umwandeln.'}]}}
+    const a=ri(1,9)+.5,b=pick([2,4,6]);return{k:'bruch',s:'kommamal',steps:[{q:`${fmt(a)} · ${b}`,a:a*b,hint:`${Math.floor(a)} · ${b} = ${Math.floor(a)*b}, dazu ${b} halbe`}]}}
   if(lv==3)return pick([gP,gG,gp])();
   if(ri(0,1)){const p=pick([10,20,25,50]),G=20*ri(1,10),R=G*p/100;
-    return{k:'rabatt',ctx:`${pick(['Hose','Jacke','Schuhe','Rucksack','Ball'])}: ${G} €, ${p} % Rabatt`,steps:[
+    return{k:'rabatt',s:'rabatt',ctx:`${pick(['Hose','Jacke','Schuhe','Rucksack','Ball'])}: ${G} €, ${p} % Rabatt`,steps:[
       {q:'Wie viel Euro Rabatt?',a:R,unit:'€',hint:hintP(p,G)},{q:'Neuer Preis?',a:G-R,unit:'€',hint:`${G} € − ${fmt(R)} €`}]}}
   const p=pick([7,10,19]),G=100*ri(1,4),T=G*p/100;
-  return{k:'steuer',ctx:`Einkauf: ${G} €, dazu ${p} % Mehrwertsteuer`,steps:[
+  return{k:'steuer',s:'steuer',ctx:`Einkauf: ${G} €, dazu ${p} % Mehrwertsteuer`,steps:[
     {q:'Wie viel Euro Steuer?',a:T,unit:'€',hint:`1 % = ${G/100} €`},{q:'Preis mit Steuer?',a:G+T,unit:'€',hint:`${G} € + ${T} €`}]}
 }
 
@@ -151,7 +152,7 @@ let S=null; try{S=JSON.parse(sessionStorage.getItem('tw')||'null')}catch(e){}
 let st={ph:'lobby',lv:0,thr:-20,run:0,iceUsed:false,tarn:0};
 let weapon='krist',owned=['krist'],shopKey='';
 const WP=[['krist','💎','Kristall','Ein gezielter Schuss.',0],['kata','🎃','Kürbis-Katapult','Trifft auch die Geister daneben.',25],['schnee','❄️','Schneeball-Kanone','Macht den Geist langsam.',25],['blitz','⚡','Blitz','Springt auf drei Geister über.',25],['blase','🫧','Seifenblasen','Trägt den Geist ein Stück zurück.',25]];
-let heat=0,coins=0,up=0,shield=false,streak=0,hintHeat=0,broken=0,db=-90,mic=0,loudFor=0,frozenUntil=0,evq=[],lastRun=null,lastLv=-1,lastTarn=0;
+let heat=0,coins=0,up=0,shield=false,streak=0,hintHeat=0,broken=0,db=-90,mic=0,loudFor=0,frozenUntil=0,evq=[],lgq=[],lastRun=null,lastLv=-1,lastTarn=0;
 const panels=[];
 
 /* ---------- Anmelden ---------- */
@@ -160,8 +161,15 @@ $('#go1').onclick=async()=>{
   const room=$('#code').value.replace(/\D/g,'');if(room.length!=3){$('#msg').textContent='Der Code hat drei Ziffern.';return}
   startMic();
   try{const j=await api('info',{room});if(j.err){$('#msg').textContent='Diesen Code gibt es gerade nicht.';return}
-    showSlots(room,j.taken||[])}catch(e){$('#msg').textContent='Keine Verbindung.'}
+    const tk=j.taken||[];
+    if(QT>=0&&QT<NAMES.length&&!tk.includes(QT)){const tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
+      const r=await api('join',{room,slot:QT,tok}).catch(()=>({err:1}));
+      if(!r.err){S={room,slot:QT,tok};sessionStorage.setItem('tw',JSON.stringify(S));startGame();return}}
+    showSlots(room,tk);if(QT>=0&&QT<NAMES.length)$('#msg').textContent='Turm '+NAMES[QT]+' ist schon vergeben. Wählt einen anderen.'}catch(e){$('#msg').textContent='Keine Verbindung.'}
 };
+// QR-Code vom Arbeitsblatt: index.html?c=417&t=0 füllt Code und Turm vor
+const QP=new URLSearchParams(location.search),QT=QP.has('t')?parseInt(QP.get('t')):-1;
+if(!S&&/^\d{3}$/.test(QP.get('c')||'')){$('#code').value=QP.get('c');if(QT>=0&&QT<8)$('#go1').textContent='Turm '+NAMES[QT]+' starten'}
 function showSlots(room,taken){
   $('#msg').textContent='';$('#j1').style.display='none';$('#j2').style.display='block';
   const box=$('#slots');box.innerHTML='';
@@ -197,13 +205,17 @@ function startGame(){
   $('#tname').textContent='Turm '+NAMES[S.slot];$('#tname').style.color=COLS[S.slot];
   const box=$('#panels');box.innerHTML='';panels.length=0;
   for(let i=0;i<2;i++){const el=document.createElement('div');el.className='panel';
-    el.innerHTML='<div class="ctx"></div><div class="q"></div><div class="hint"></div><div class="ans"></div><div class="body"></div>';
-    box.appendChild(el);panels.push({el,task:null,step:0,pre:false,input:'',wrong:0,lockUntil:0,showHint:false})}
+    el.innerHTML='<div class="sd">'+(i?'rechts':'links')+'</div><div class="ctx"></div><div class="q"></div><div class="hint"></div><div class="ans"></div><div class="body"></div>';
+    box.appendChild(el);panels.push({el,side:i?'R':'L',t0:Date.now(),task:null,step:0,pre:false,input:'',wrong:0,lockUntil:0,showHint:false})}
   panels.forEach(newTask);
   document.body.addEventListener('pointerdown',()=>{if(!micStarted)startMic()},{passive:true});
   setInterval(loop,100);net();
 }
-function newTask(p){p.task=gen(Math.min(st.lv,4));p.step=0;p.pre=!!p.task.pre;p.input='';p.wrong=0;p.showHint=false;render(p)}
+const PRE={P:'Prozentwert',G:'Grundwert',p:'Prozentsatz'};
+function logA(p,ok,given,correct,sub){const t=p.task,s=t.steps[p.step];
+  lgq.push({sd:p.side,lv:Math.min(st.lv,4),k:t.k,sub:sub||(t.s+(t.steps.length>1?(p.step+1):'')),q:((t.ctx?t.ctx+' | ':'')+s.q).replace(/<br>/g,' ').slice(0,90),
+    a:String(correct),g:String(given),ok:ok?1:0,ms:Date.now()-p.t0,tr:p.wrong+1,st:p.step,h:p.showHint?1:0})}
+function newTask(p){p.t0=Date.now();p.task=gen(Math.min(st.lv,4));p.step=0;p.pre=!!p.task.pre;p.input='';p.wrong=0;p.showHint=false;render(p)}
 function render(p){
   const el=p.el,t=p.task,s=t.steps[p.step];
   el.querySelector('.ctx').textContent=t.ctx||(p.pre?'Was ist gesucht?':'');
@@ -212,7 +224,7 @@ function render(p){
   const ans=el.querySelector('.ans'),body=el.querySelector('.body');
   if(p.pre){ans.style.display='none';body.className='body pre';body.innerHTML='';
     [['P','Prozentwert'],['G','Grundwert'],['p','Prozentsatz']].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;
-      b.addEventListener('pointerdown',e=>{e.preventDefault();if(locked(p))return;if(k==t.pre){p.pre=false;flash(p,'good');render(p)}else wrongAns(p)});body.appendChild(b)});
+      b.addEventListener('pointerdown',e=>{e.preventDefault();if(locked(p))return;logA(p,k==t.pre,l,PRE[t.pre],'zuordnen');if(k==t.pre){p.pre=false;p.wrong=0;p.t0=Date.now();flash(p,'good');render(p)}else wrongAns(p)});body.appendChild(b)});
   }else{ans.style.display='';ans.innerHTML=(p.input||'&nbsp;')+(s.unit?`<small>${s.unit}</small>`:'');
     if(!body.classList.contains('pad')){body.className='body pad';body.innerHTML='';
       ['7','8','9','4','5','6','1','2','3',',','0','⌫','OK'].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k=='OK')b.className='ok';
@@ -230,9 +242,10 @@ function key(p,k){
 function flash(p,c){p.el.classList.remove('good','bad');void p.el.offsetWidth;p.el.classList.add(c)}
 function check(p){
   const s=p.task.steps[p.step],v=parseFloat(p.input.replace(',','.'));
-  if(Math.abs(v-s.a)<1e-6){
+  const ok=Math.abs(v-s.a)<1e-6;logA(p,ok,p.input,fmt(s.a));
+  if(ok){
     flash(p,'good');p.input='';p.wrong=0;p.showHint=false;
-    if(p.step<p.task.steps.length-1){p.step++;render(p);return}
+    if(p.step<p.task.steps.length-1){p.step++;p.t0=Date.now();render(p);return}
     heat=Math.min(10,heat+1);streak++;coins+=1+(heat>=5?1:0);
     if(streak>=5&&!shield){shield=true;streak=0}
     if(broken>0){broken--;if(broken==0)hintHeat=0}
@@ -291,17 +304,18 @@ function loop(){
   if(ov.innerHTML!=txt)ov.innerHTML=txt;
 }
 async function net(){
-  const send=evq;evq=[];
+  const send=evq,sendLg=lgq.splice(0,30);evq=[];
   try{
-    const j=await api('p',{room:S.room,slot:S.slot,tok:S.tok,db:Math.round(db*10)/10,heat,mic,fz:Date.now()<frozenUntil?1:0,up,wp:weapon,ev:send});
+    const j=await api('p',{room:S.room,slot:S.slot,tok:S.tok,db:Math.round(db*10)/10,heat,mic,fz:Date.now()<frozenUntil?1:0,up,wp:weapon,ev:send,lg:sendLg});
     if(j.err){if(j.err=='neu'||j.err=='vergeben'||j.err=='raum'){const r=await api('join',S).catch(()=>({err:1}));if(r.err&&j.err=='raum'){sessionStorage.removeItem('tw');location.reload();return}}}
     else if(j.st){const o=st;st=j.st;
+      if(o.ph!='play'&&st.ph=='play')panels.forEach(p=>{p.t0=Date.now()});
       if(lastRun!==null&&st.run!=lastRun){weapon='krist';owned=['krist'];heat=0;coins=0;up=0;shield=false;streak=0;hintHeat=0;broken=0;lastTarn=0}
       lastRun=st.run;
       if(st.tarn>lastTarn){coins+=10*(st.tarn-lastTarn)}lastTarn=st.tarn;
       if(st.lv!=lastLv){lastLv=st.lv;panels.forEach(newTask)}
     }
-  }catch(e){evq=send.concat(evq)}
+  }catch(e){evq=send.concat(evq);lgq=sendLg.concat(lgq)}
   setTimeout(net,500);
 }
 if(S&&S.room)startGame();

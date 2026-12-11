@@ -46,6 +46,9 @@ const TINTS=['#ffffff','#e6fff3','#efe6ff','#fff0dc','#e0f3ff','#ffe6f1','#f4ffd
 const ACCS=['none','none','witch','top','bow','leaf','scarf','glasses','cap','flower','party'];
 
 let ROOM=sessionStorage.getItem('twRoom'),KEY=sessionStorage.getItem('twKey');
+// Fester Raumcode (für gedruckte QR-Codes): wand.html?raum=417 – Schlüssel bleibt in diesem Browser erhalten
+{const fr=(new URLSearchParams(location.search).get('raum')||'').replace(/\D/g,'');
+ if(fr.length==3){ROOM=fr;try{KEY=localStorage.getItem('twKey'+fr);if(!KEY){KEY=Math.random().toString(36).slice(2);localStorage.setItem('twKey'+fr,KEY)}}catch(e){KEY=KEY||Math.random().toString(36).slice(2)}}}
 if(!ROOM){ROOM=String(100+Math.floor(Math.random()*900));KEY=Math.random().toString(36).slice(2);sessionStorage.setItem('twRoom',ROOM);sessionStorage.setItem('twKey',KEY)}
 
 let G;

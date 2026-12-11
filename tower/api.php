@@ -13,6 +13,57 @@ if (strlen($raw) > 20000) out(array('err' => 'zu gross'));
 $in = json_decode($raw, true);
 if (!is_array($in)) $in = array();
 
+$dir = __DIR__ . '/data';
+if (!is_dir($dir)) {
+    @mkdir($dir, 0755);
+    @file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n");
+    @file_put_contents($dir . '/index.html', '');
+}
+
+// ---------- Lehreransicht: Passwort und Protokolle
+if (strpos($a, 't_') === 0) {
+    $pwf = $dir . '/lehrer.php';
+    $pw = isset($in['pw']) ? (string)$in['pw'] : '';
+    if ($a === 't_state') out(array('set' => file_exists($pwf) ? 1 : 0));
+    if ($a === 't_setpw') {
+        if (file_exists($pwf)) out(array('err' => 'gesetzt'));
+        if (strlen($pw) < 8) out(array('err' => 'kurz'));
+        file_put_contents($pwf, "<?php exit; ?>\n" . password_hash($pw, PASSWORD_DEFAULT) . "\n", LOCK_EX);
+        out(array('ok' => 1));
+    }
+    if (!file_exists($pwf)) out(array('err' => 'kein'));
+    $ff = $dir . '/sperre.php';
+    $fl = array('n' => 0, 'until' => 0);
+    if (file_exists($ff)) { $t = file($ff); $x = json_decode(isset($t[1]) ? $t[1] : '', true); if (is_array($x)) $fl = $x; }
+    if (time() < $fl['until']) out(array('err' => 'sperre', 'sek' => $fl['until'] - time()));
+    $t = file($pwf);
+    $hash = trim(isset($t[1]) ? $t[1] : '');
+    if (!password_verify($pw, $hash)) {
+        $fl['n']++;
+        if ($fl['n'] >= 5) { $fl['until'] = time() + 120; $fl['n'] = 0; }
+        file_put_contents($ff, "<?php exit; ?>\n" . json_encode($fl), LOCK_EX);
+        usleep(600000);
+        out(array('err' => 'pw'));
+    }
+    if ($fl['n'] > 0) @unlink($ff);
+    if ($a === 't_list') {
+        $list = array();
+        foreach (glob($dir . '/log_*.php') as $f) {
+            $list[] = array('id' => basename($f, '.php'), 'zeit' => filemtime($f), 'n' => max(0, count(file($f)) - 1));
+        }
+        out(array('ok' => 1, 'list' => $list));
+    }
+    $id = isset($in['id']) ? (string)$in['id'] : '';
+    if (!preg_match('/^log_[0-9_]+$/', $id) || !file_exists($dir . '/' . $id . '.php')) out(array('err' => 'runde'));
+    if ($a === 't_get') {
+        $rows = array();
+        foreach (array_slice(file($dir . '/' . $id . '.php'), 1) as $ln) { $r = json_decode($ln, true); if (is_array($r)) $rows[] = $r; }
+        out(array('ok' => 1, 'rows' => $rows));
+    }
+    if ($a === 't_del') { @unlink($dir . '/' . $id . '.php'); out(array('ok' => 1)); }
+    out(array('err' => 'aktion'));
+}
+
 $room = preg_replace('/\D/', '', isset($in['room']) ? (string)$in['room'] : '');
 if (strlen($room) !== 3) out(array('err' => 'code'));
 
@@ -94,6 +145,32 @@ if ($a === 'w') {
                                 'ok' => empty($e['ok']) ? 0 : 1
                             );
                         }
+                    }
+                    // Lernstand: jede Eingabe dauerhaft je Spielrunde ablegen (ohne Namen)
+                    if (isset($in['lg']) && is_array($in['lg']) && is_array($s['state']) && isset($s['state']['run'])) {
+                        $run = preg_replace('/\D/', '', (string)$s['state']['run']);
+                        $lf = $dir . '/log_' . date('Ymd') . '_' . $room . '_' . $run . '.php';
+                        $buf = file_exists($lf) ? '' : "<?php exit; ?>\n";
+                        foreach (array_slice($in['lg'], 0, 30) as $e) {
+                            if (!is_array($e)) continue;
+                            $ln = @json_encode(array(
+                                'ts' => time(), 's' => $slot,
+                                'sd' => (isset($e['sd']) && $e['sd'] === 'R') ? 'R' : 'L',
+                                'lv' => isset($e['lv']) ? max(0, min(4, (int)$e['lv'])) : 0,
+                                'k' => isset($e['k']) ? preg_replace('/[^A-Za-z0-9]/', '', substr((string)$e['k'], 0, 8)) : '',
+                                'sub' => isset($e['sub']) ? preg_replace('/[^A-Za-z0-9]/', '', substr((string)$e['sub'], 0, 14)) : '',
+                                'q' => isset($e['q']) ? substr(strip_tags((string)$e['q']), 0, 240) : '',
+                                'a' => isset($e['a']) ? substr(strip_tags((string)$e['a']), 0, 16) : '',
+                                'g' => isset($e['g']) ? substr(strip_tags((string)$e['g']), 0, 16) : '',
+                                'ok' => empty($e['ok']) ? 0 : 1,
+                                'ms' => isset($e['ms']) ? max(0, min(900000, (int)$e['ms'])) : 0,
+                                'tr' => isset($e['tr']) ? max(1, min(99, (int)$e['tr'])) : 1,
+                                'st' => isset($e['st']) ? max(0, min(3, (int)$e['st'])) : 0,
+                                'h' => empty($e['h']) ? 0 : 1
+                            ));
+                            if ($ln !== false) $buf .= $ln . "\n";
+                        }
+                        if ($buf !== '') @file_put_contents($lf, $buf, FILE_APPEND | LOCK_EX);
                     }
                     $res['st'] = $s['state'];
                 }

@@ -16,3 +16,20 @@ Ablauf
 Ohne Server ansehen
   wand.html?demo zeigt die Wand mit sieben gespielten Türmen.
   wand.html?lv=3 startet direkt in Level 4 (0 bis 4).
+
+LEHRERANSICHT (Lernstand je Sitzplatz)
+--------------------------------------
+Adresse: obergunzburg.de/tower/lehrer.html
+- Beim ersten Aufruf legen Sie das Passwort fest (mindestens 8 Zeichen).
+  Bitte direkt nach dem Hochladen tun, bevor es jemand anderes tut.
+- Gespeichert wird jede Eingabe mit Turm und Seite (links/rechts), ohne Namen.
+- Passwort vergessen: auf dem Server die Datei data/lehrer.php löschen,
+  dann lehrer.html neu aufrufen und ein neues Passwort festlegen.
+- Beim erneuten Hochladen bleibt der Ordner data (Passwort, Runden) erhalten,
+  solange er auf dem Server nicht gelöscht wird.
+
+FESTER CODE FÜR QR-CODES
+------------------------
+Wand mit festem Code öffnen: obergunzburg.de/tower/wand.html?raum=417
+Die Turmkarten des Arbeitsblatts führen auf index.html?c=417&t=0 bis t=7
+(Code und Turm sind dann schon gewählt, ein Tipp auf "starten" genügt).

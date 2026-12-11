@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aufgabensturm – Lehreransicht</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f5f1;color:#1e2a22;font-size:15px;line-height:1.45}
+header{background:#234a36;color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;font-weight:600;flex:1}
+header a{color:#cfe6d6;font-size:14px}
+main{max-width:1250px;margin:0 auto;padding:18px 20px 60px}
+h2{font-size:17px;margin:26px 0 8px}
+h3{font-size:15px;margin:18px 0 6px}
+.card{background:#fff;border:1px solid #dcdfd6;border-radius:10px;padding:16px;margin-bottom:14px}
+.login{max-width:420px;margin:60px auto}
+input[type=password],select{font:inherit;padding:8px 10px;border:1px solid #a9b1a6;border-radius:7px;width:100%;background:#fff}
+button{font:inherit;padding:8px 14px;border:1px solid #234a36;background:#234a36;color:#fff;border-radius:7px;cursor:pointer}
+button.sec{background:#fff;color:#234a36}
+button.warn{background:#fff;color:#a12a2a;border-color:#a12a2a}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row select{width:auto;min-width:300px;flex:1}
+.err{color:#a12a2a;margin-top:8px;min-height:1.3em}
+.hint{color:#5b665e;font-size:13.5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid #e6e8e1;text-align:left;vertical-align:top}
+th{font-size:13px;font-weight:600;color:#3d4a41;background:#f7f8f4}
+td.c,th.c{text-align:center}
+td.z{text-align:center;min-width:74px;border-left:2px solid #fff;border-right:2px solid #fff}
+td.z b{display:block;font-size:15px}
+td.z small{font-size:11.5px;color:#39443c}
+.gut{background:#cdebd0}.mittel{background:#fbeeb4}.schwach{background:#f6c4bd}.wenig{background:#eceee8;color:#5b665e}.leer{color:#aab1a8}
+tr.sitz{cursor:pointer}
+tr.sitz:hover td:first-child{text-decoration:underline}
+tr.sel td:first-child{font-weight:700;box-shadow:inset 4px 0 0 #234a36}
+.leg span{display:inline-block;padding:2px 8px;border-radius:5px;margin-right:6px;font-size:12.5px}
+ul{margin:6px 0;padding-left:20px}
+.falsch{color:#a12a2a;font-weight:600}
+.hide{display:none}
+@media print{header a,button,.noprint{display:none}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><h1>Aufgabensturm – Lehreransicht</h1><a href="wand.html">Wand</a><a href="index.html">Turm (iPad)</a><a href="#" id="logout" class="hide">Abmelden</a></header>
+<main>
+
+<div id="vLogin" class="card login hide">
+  <h2 style="margin-top:0" id="lgTitle">Anmelden</h2>
+  <p class="hint" id="lgHint"></p>
+  <form id="lgForm">
+    <input type="password" id="pw1" placeholder="Passwort" autocomplete="current-password">
+    <input type="password" id="pw2" placeholder="Passwort wiederholen" class="hide" style="margin-top:8px" autocomplete="new-password">
+    <div class="err" id="lgErr"></div>
+    <button type="submit" id="lgBtn">Anmelden</button>
+  </form>
+</div>
+
+<div id="vMain" class="hide">
+  <div class="card noprint">
+    <div class="row">
+      <label for="runs"><b>Spielrunde</b></label>
+      <select id="runs"></select>
+      <button id="bReload" class="sec">Aktualisieren</button>
+      <button id="bCsv" class="sec">CSV speichern</button>
+      <button id="bPrint" class="sec">Drucken</button>
+      <button id="bDel" class="warn">Runde löschen</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Gespeichert werden nur Turm, Seite (links/rechts) und die Eingaben – keine Namen. Wer wo saß, steht auf Ihrer eigenen Liste.</p>
+  </div>
+  <div id="out"></div>
+</div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const TURM=['Falke','Wolf','Luchs','Adler','Fuchs','Bär','Otter','Rabe'];
+const LEVEL=['Grundschule','Klasse 5','Klasse 6','Klasse 7 (Prozent)','Endgegner'];
+const SP=[['kopf','Kopf&shy;rechnen'],['stellen','Stellen&shy;wert'],['bruch','Brüche, Komma'],['zu','Zuordnen P/G/p'],['P','Prozent&shy;wert'],['G','Grund&shy;wert'],['p','Prozent&shy;satz'],['rabatt','Rabatt'],['steuer','Steuer']];
+const SPN={kopf:'Kopfrechnen',stellen:'Stellenwert',bruch:'Brüche und Komma',zu:'Zuordnen P/G/p',P:'Prozentwert',G:'Grundwert',p:'Prozentsatz',rabatt:'Rabatt',steuer:'Steuer'};
+const SUB={einmaleins:'Einmaleins',plus:'Plus bis 100',minus:'Minus bis 100',mal10:'mal 10 und mal 100',durch10:'durch 10 und durch 100',doppelt:'Verdoppeln',halb:'Halbieren',runden:'Runden auf Zehner',zehnermal:'Zehnerzahl mal Einer',bruchteil:'Bruchteil (1/n von …)',dreiviertel:'3/4 von …',kuerzen:'Kürzen',komma100:'durch 100 mit Komma',inprozent:'Bruch oder Dezimalzahl in Prozent',kommamal:'Kommazahl mal ganze Zahl',zuordnen:'Zuordnen: Was ist gesucht (P, G oder p)?',rabatt1:'Rabatt: Betrag berechnen',rabatt2:'Rabatt: neuer Preis',steuer1:'Steuer: Betrag berechnen',steuer2:'Steuer: Endpreis'};
+function subName(s){if(SUB[s])return SUB[s];const m=/^([PGp])(\d+)$/.exec(s);if(m)return({P:'Prozentwert bei ',G:'Grundwert bei ',p:'Prozentsatz, Ergebnis '})[m[1]]+m[2]+' %';return s}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let pw=sessionStorage.getItem('as_lpw')||'',rows=[],runId='',sel=null,setMode=false;
+
+async function api(a,body){const r=await fetch('api.php?a='+a,{method:'POST',body:JSON.stringify(Object.assign({pw},body||{}))});return r.json()}
+function errText(j){return j.err=='pw'?'Das Passwort stimmt nicht.':j.err=='sperre'?'Zu viele Fehlversuche. Bitte '+j.sek+' Sekunden warten.':j.err=='kurz'?'Das Passwort braucht mindestens 8 Zeichen.':j.err=='gesetzt'?'Es wurde bereits ein Passwort festgelegt. Bitte Seite neu laden.':j.err=='runde'?'Diese Runde gibt es nicht mehr.':'Fehler: '+(j.err||'unbekannt')}
+
+async function start(){
+  let s;try{s=await api('t_state')}catch(e){$('vLogin').classList.remove('hide');$('lgErr').textContent='Der Server antwortet nicht (api.php).';return}
+  setMode=!s.set;
+  if(!setMode&&pw){const j=await api('t_list');if(j.ok){showMain(j.list);return}pw='';sessionStorage.removeItem('as_lpw')}
+  $('vMain').classList.add('hide');$('logout').classList.add('hide');$('vLogin').classList.remove('hide');
+  $('lgTitle').textContent=setMode?'Passwort festlegen':'Anmelden';
+  $('lgHint').textContent=setMode?'Für die Lehreransicht ist noch kein Passwort festgelegt. Legen Sie jetzt eines fest (mindestens 8 Zeichen). Es wird nur verschlüsselt auf dem Server gespeichert.':'Die Lehreransicht ist passwortgeschützt.';
+  $('pw2').classList.toggle('hide',!setMode);$('lgBtn').textContent=setMode?'Passwort festlegen':'Anmelden';$('pw1').focus();
+}
+$('lgForm').onsubmit=async e=>{e.preventDefault();$('lgErr').textContent='';
+  const a=$('pw1').value;
+  if(setMode){if(a.length<8){$('lgErr').textContent='Das Passwort braucht mindestens 8 Zeichen.';return}
+    if(a!=$('pw2').value){$('lgErr').textContent='Die beiden Eingaben stimmen nicht überein.';return}
+    pw=a;const j=await api('t_setpw');if(!j.ok){pw='';$('lgErr').textContent=errText(j);return}}
+  pw=a;const j=await api('t_list');
+  if(!j.ok){pw='';$('lgErr').textContent=errText(j);return}
+  sessionStorage.setItem('as_lpw',pw);$('pw1').value='';$('pw2').value='';showMain(j.list)};
+$('logout').onclick=e=>{e.preventDefault();pw='';sessionStorage.removeItem('as_lpw');location.reload()};
+
+function runLabel(r){const m=/^log_(\d{4})(\d\d)(\d\d)_(\d+)_/.exec(r.id);const d=new Date(r.zeit*1000);
+  return (m?m[3]+'.'+m[2]+'.'+m[1]:'')+' · Raum '+(m?m[4]:'?')+' · letzte Eingabe '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr · '+r.n+' Eingaben'}
+function showMain(list){
+  $('vLogin').classList.add('hide');$('vMain').classList.remove('hide');$('logout').classList.remove('hide');
+  list.sort((a,b)=>b.zeit-a.zeit);
+  $('runs').innerHTML=list.map(r=>'<option value="'+esc(r.id)+'">'+esc(runLabel(r))+'</option>').join('');
+  if(!list.length){rows=[];runId='';$('out').innerHTML='<div class="card">Noch keine Spielrunde gespeichert. Sobald an den iPads Aufgaben beantwortet werden, erscheint die Runde hier.</div>';return}
+  if(list.some(r=>r.id==runId))$('runs').value=runId;
+  load();
+}
+async function load(){runId=$('runs').value;const j=await api('t_get',{id:runId});
+  if(!j.ok){$('out').innerHTML='<div class="card err">'+errText(j)+'</div>';if(j.err=='pw'||j.err=='sperre')start();return}
+  rows=j.rows;draw()}
+$('runs').onchange=()=>{sel=null;load()};
+$('bReload').onclick=async()=>{const j=await api('t_list');if(j.ok)showMain(j.list);else start()};
+$('bPrint').onclick=()=>print();
+$('bDel').onclick=async()=>{if(!runId||!confirm('Diese Spielrunde mit allen Eingaben endgültig löschen?'))return;await api('t_del',{id:runId});runId='';sel=null;$('bReload').onclick()};
+$('bCsv').onclick=()=>{if(!rows.length)return;
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const L=['Uhrzeit;Turm;Seite;Level;Bereich;Aufgabenart;Aufgabe;Richtig waere;Eingabe;Richtig;Versuch;Sekunden;Tipp'];
+  rows.forEach(r=>L.push([new Date(r.ts*1000).toLocaleTimeString('de-DE'),TURM[r.s]||r.s,r.sd=='R'?'rechts':'links',LEVEL[r.lv],SPN[col(r)],q(subName(r.sub)),q(r.q),q(r.a),q(r.g),r.ok?'ja':'nein',r.tr,(r.ms/1000).toFixed(1).replace('.',','),r.h?'ja':'nein'].join(';')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));a.download='aufgabensturm_'+runId+'.csv';a.click()};
+
+// ---------- Auswertung
+const col=r=>r.sub=='zuordnen'?'zu':r.k;
+const sitz=r=>r.s+r.sd;
+const sitzName=k=>(TURM[parseInt(k)]||'Turm '+k)+' '+(k.slice(-1)=='R'?'rechts':'links');
+function median(a){if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2}
+// Eine "Aufgabe" = erster Versuch (tr==1); weitere Zeilen sind Wiederholungen derselben Aufgabe.
+function stat(list){const first=list.filter(r=>r.tr==1);const okf=first.filter(r=>r.ok).length;
+  return{n:first.length,ok:okf,q:first.length?okf/first.length:0,err:list.filter(r=>!r.ok).length,
+    sek:median(list.filter(r=>r.ok).map(r=>r.ms))/1000,tipp:list.filter(r=>r.h).length,all:list.length}}
+function cls(s){return !s.n?'leer':s.n<3?'wenig':s.q>=.8?'gut':s.q>=.5?'mittel':'schwach'}
+function cell(s){return !s.n?'<td class="z leer">–</td>':'<td class="z '+cls(s)+'"><b>'+Math.round(s.q*100)+' %</b><small>'+s.ok+' von '+s.n+(s.sek?' · '+s.sek.toFixed(0)+' s':'')+'</small></td>'}
+const sek=s=>s?s.toFixed(1).replace('.',',')+' s':'–';
+
+function draw(){
+  if(!rows.length){$('out').innerHTML='<div class="card">In dieser Runde gibt es noch keine Eingaben.</div>';return}
+  const seats=[];[...new Set(rows.map(r=>r.s))].sort((a,b)=>a-b).forEach(s=>{seats.push(s+'L',s+'R')});
+  const by={};seats.forEach(k=>by[k]=[]);rows.forEach(r=>by[sitz(r)].push(r));
+  const cols=SP.filter(c=>rows.some(r=>col(r)==c[0]));
+  const lvs=[...new Set(rows.map(r=>r.lv))].sort();
+  let h='';
+
+  // Auffälligkeiten
+  const auf=[];const counts=seats.map(k=>by[k].filter(r=>r.tr==1).length);const med=median(counts.filter(n=>n>0));
+  seats.forEach((k,i)=>{
+    if(!counts[i])auf.push('<b>'+sitzName(k)+'</b>: keine einzige Eingabe (Platz leer oder nur zugeschaut?)');
+    else if(counts[i]<med*.4)auf.push('<b>'+sitzName(k)+'</b>: nur '+counts[i]+' Aufgaben bearbeitet (üblich in dieser Runde: etwa '+Math.round(med)+')');
+    cols.forEach(c=>{const s=stat(by[k].filter(r=>col(r)==c[0]));if(s.n>=4&&s.q<.5)auf.push('<b>'+sitzName(k)+'</b>: '+SPN[c[0]]+' – nur '+s.ok+' von '+s.n+' beim ersten Versuch richtig')})});
+  h+='<div class="card"><h2 style="margin-top:0">Auffällig</h2>'+(auf.length?'<ul><li>'+auf.join('</li><li>')+'</li></ul>':'<p>Keine Auffälligkeiten nach den Schwellen unten.</p>')+
+    '<p class="hint">Gemeldet wird: weniger als die Hälfte beim ersten Versuch richtig (ab 4 Aufgaben eines Bereichs) und deutlich weniger bearbeitete Aufgaben als die anderen.</p></div>';
+
+  // Matrix
+  h+='<div class="card"><h2 style="margin-top:0">Übersicht je Sitzplatz</h2><div class="scroll"><table><tr><th>Sitzplatz</th><th class="c">Aufgaben</th>'+cols.map(c=>'<th class="c">'+c[1]+'</th>').join('')+'</tr>';
+  seats.forEach(k=>{const a=stat(by[k]);
+    h+='<tr class="sitz'+(sel==k?' sel':'')+'" data-k="'+k+'"><td>'+sitzName(k)+'</td><td class="c">'+a.n+'</td>'+cols.map(c=>cell(stat(by[k].filter(r=>col(r)==c[0])))).join('')+'</tr>'});
+  h+='<tr><th>Klasse gesamt</th><th class="c">'+stat(rows).n+'</th>'+cols.map(c=>cell(stat(rows.filter(r=>col(r)==c[0])))).join('')+'</tr></table></div>'+
+    '<p class="hint leg" style="margin-bottom:0">Prozent = beim <b>ersten Versuch</b> richtig, darunter Anzahl und mittlere Zeit bis zur richtigen Antwort. '+
+    '<span class="gut">ab 80 %</span><span class="mittel">50 bis 79 %</span><span class="schwach">unter 50 %</span><span class="wenig">weniger als 3 Aufgaben</span> Zeile anklicken für Einzelheiten.</p></div>';
+
+  // Level je Sitzplatz
+  h+='<div class="card"><h2 style="margin-top:0">Nach Schwierigkeitsstufe</h2><div class="scroll"><table><tr><th>Sitzplatz</th>'+lvs.map(l=>'<th class="c">'+LEVEL[l]+'</th>').join('')+'</tr>';
+  seats.forEach(k=>{h+='<tr><td>'+sitzName(k)+'</td>'+lvs.map(l=>cell(stat(by[k].filter(r=>r.lv==l)))).join('')+'</tr>'});
+  h+='<tr><th>Klasse gesamt</th>'+lvs.map(l=>cell(stat(rows.filter(r=>r.lv==l)))).join('')+'</tr></table></div></div>';
+
+  // Detail
+  h+='<div id="detail"></div>';
+
+  // Klassenweit nach Aufgabenart
+  const subs=[...new Set(rows.map(r=>r.sub))].map(s=>({s,st:stat(rows.filter(r=>r.sub==s))})).filter(x=>x.st.n).sort((a,b)=>a.st.q-b.st.q);
+  h+='<div class="card"><h2 style="margin-top:0">Aufgabenarten in der ganzen Klasse (schwächste zuerst)</h2><div class="scroll"><table><tr><th>Aufgabenart</th><th class="c">Aufgaben</th><th class="c">1. Versuch richtig</th><th class="c">Fehleingaben</th><th class="c">mittlere Zeit</th><th>Sitzplätze mit den meisten Fehlern</th></tr>';
+  subs.forEach(x=>{const f={};rows.filter(r=>r.sub==x.s&&!r.ok).forEach(r=>f[sitz(r)]=(f[sitz(r)]||0)+1);
+    const top=Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>sitzName(e[0])+' ('+e[1]+')').join(', ');
+    h+='<tr><td>'+esc(subName(x.s))+'</td><td class="c">'+x.st.n+'</td>'+cell({n:x.st.n,ok:x.st.ok,q:x.st.q,sek:0})+'<td class="c">'+x.st.err+'</td><td class="c">'+sek(x.st.sek)+'</td><td>'+(top||'–')+'</td></tr>'});
+  h+='</table></div></div>';
+
+  $('out').innerHTML=h;
+  document.querySelectorAll('tr.sitz').forEach(tr=>tr.onclick=()=>{sel=tr.dataset.k;draw();$('detail').scrollIntoView({behavior:'smooth'})});
+  if(sel&&by[sel])detail(sel,by[sel]);
+}
+
+function detail(k,list){
+  let h='<div class="card"><h2 style="margin-top:0">Einzelheiten: '+sitzName(k)+'</h2>';
+  if(!list.length){$('detail').innerHTML=h+'<p>Keine Eingaben von diesem Platz.</p></div>';return}
+  const a=stat(list);
+  h+='<p>'+a.n+' Aufgaben, davon '+a.ok+' beim ersten Versuch richtig ('+Math.round(a.q*100)+' %). '+a.err+' Fehleingaben insgesamt, Tipp '+a.tipp+'-mal eingeblendet.</p>';
+  h+='<div class="scroll"><table><tr><th>Stufe</th><th>Aufgabenart</th><th class="c">Aufgaben</th><th class="c">1. Versuch richtig</th><th class="c">Fehleingaben</th><th class="c">mittlere Zeit</th><th class="c">mit Tipp</th></tr>';
+  const keys=[...new Set(list.map(r=>r.lv+'|'+r.sub))].sort();
+  keys.forEach(key=>{const [lv,sub]=key.split('|');const s=stat(list.filter(r=>r.lv==lv&&r.sub==sub));
+    h+='<tr><td>'+LEVEL[lv]+'</td><td>'+esc(subName(sub))+'</td><td class="c">'+s.n+'</td>'+cell({n:s.n,ok:s.ok,q:s.q,sek:0})+'<td class="c">'+s.err+'</td><td class="c">'+sek(s.sek)+'</td><td class="c">'+s.tipp+'</td></tr>'});
+  h+='</table></div>';
+  const f=list.filter(r=>!r.ok);
+  h+='<h3>Fehleingaben ('+f.length+')</h3>';
+  if(f.length){h+='<div class="scroll"><table><tr><th>Uhrzeit</th><th>Stufe</th><th>Aufgabe</th><th>eingegeben</th><th>richtig wäre</th><th class="c">Versuch</th><th class="c">nach</th></tr>';
+    f.forEach(r=>{h+='<tr><td>'+new Date(r.ts*1000).toLocaleTimeString('de-DE')+'</td><td>'+LEVEL[r.lv]+'</td><td>'+esc(r.q)+'</td><td class="falsch">'+esc(r.g||'(leer)')+'</td><td>'+esc(r.a)+'</td><td class="c">'+r.tr+'.</td><td class="c">'+sek(r.ms/1000)+'</td></tr>'});
+    h+='</table></div>'}else h+='<p>Keine.</p>';
+  $('detail').innerHTML=h+'</div>';
+}
+start();
+</script>
+</body>
+</html>

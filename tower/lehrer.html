@@ -119,7 +119,7 @@ function showMain(list){
 }
 async function load(){runId=$('runs').value;const j=await api('t_get',{id:runId});
   if(!j.ok){$('out').innerHTML='<div class="card err">'+errText(j)+'</div>';if(j.err=='pw'||j.err=='sperre')start();return}
-  rows=j.rows;draw()}
+  rows=j.rows;EIGEN={};rows.forEach(r=>{if(r.nm)EIGEN[r.s]=r.nm});draw()}
 $('runs').onchange=()=>{sel=null;load()};
 $('bReload').onclick=async()=>{const j=await api('t_list');if(j.ok)showMain(j.list);else start()};
 $('bPrint').onclick=()=>print();
@@ -127,13 +127,14 @@ $('bDel').onclick=async()=>{if(!runId||!confirm('Diese Spielrunde mit allen Eing
 $('bCsv').onclick=()=>{if(!rows.length)return;
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const L=['Uhrzeit;Turm;Seite;Level;Bereich;Aufgabenart;Aufgabe;Richtig waere;Eingabe;Richtig;Versuch;Sekunden;Tipp'];
-  rows.forEach(r=>L.push([new Date(r.ts*1000).toLocaleTimeString('de-DE'),TURM[r.s]||r.s,r.sd=='R'?'rechts':'links',LEVEL[r.lv],SPN[col(r)],q(subName(r.sub)),q(r.q),q(r.a),q(r.g),r.ok?'ja':'nein',r.tr,(r.ms/1000).toFixed(1).replace('.',','),r.h?'ja':'nein'].join(';')));
+  rows.forEach(r=>L.push([new Date(r.ts*1000).toLocaleTimeString('de-DE'),q((EIGEN[r.s]?EIGEN[r.s]+' / ':'')+(TURM[r.s]||r.s)),r.sd=='R'?'rechts':'links',LEVEL[r.lv],SPN[col(r)],q(subName(r.sub)),q(r.q),q(r.a),q(r.g),r.ok?'ja':'nein',r.tr,(r.ms/1000).toFixed(1).replace('.',','),r.h?'ja':'nein'].join(';')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));a.download='aufgabensturm_'+runId+'.csv';a.click()};
 
 // ---------- Auswertung
 const col=r=>r.sub=='zuordnen'?'zu':r.k;
 const sitz=r=>r.s+r.sd;
-const sitzName=k=>(TURM[parseInt(k)]||'Turm '+k)+' '+(k.slice(-1)=='R'?'rechts':'links');
+let EIGEN={};
+const sitzName=k=>{const t=TURM[parseInt(k)]||'Turm '+k,e=EIGEN[parseInt(k)];return (e?esc(e)+' ('+t+')':t)+' '+(k.slice(-1)=='R'?'rechts':'links')};
 function median(a){if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2}
 // Eine "Aufgabe" = erster Versuch (tr==1); weitere Zeilen sind Wiederholungen derselben Aufgabe.
 function stat(list){const first=list.filter(r=>r.tr==1);const okf=first.filter(r=>r.ok).length;

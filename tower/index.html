@@ -75,6 +75,13 @@ body.grey #panels{filter:grayscale(1) brightness(.75)}
     <p style="font-size:22px">Wählt euren Turm</p>
     <div id="slots"></div>
   </div>
+  <div id="j3" style="display:none;width:100%;max-width:640px">
+    <p style="font-size:22px">Wie soll euer Turm heißen?</p>
+    <p><input id="nm" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" style="font:inherit;font-size:30px;padding:10px 14px;border-radius:12px;border:0;width:100%;text-align:center"></p>
+    <p style="opacity:.7;font-size:16px">3 bis 14 Buchstaben. Der Name steht für alle sichtbar an der Wand.</p>
+    <p><button class="big" id="go3">Fertig</button></p>
+    <p><button id="skip3" style="font:inherit;background:none;border:0;color:inherit;text-decoration:underline;opacity:.8"></button></p>
+  </div>
   <div id="msg"></div>
 </div>
 
@@ -164,12 +171,30 @@ $('#go1').onclick=async()=>{
     const tk=j.taken||[];
     if(QT>=0&&QT<NAMES.length&&!tk.includes(QT)){const tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
       const r=await api('join',{room,slot:QT,tok}).catch(()=>({err:1}));
-      if(!r.err){S={room,slot:QT,tok};sessionStorage.setItem('tw',JSON.stringify(S));startGame();return}}
+      if(!r.err){S={room,slot:QT,tok};sessionStorage.setItem('tw',JSON.stringify(S));nameStep();return}}
     showSlots(room,tk);if(QT>=0&&QT<NAMES.length)$('#msg').textContent='Turm '+NAMES[QT]+' ist schon vergeben. Wählt einen anderen.'}catch(e){$('#msg').textContent='Keine Verbindung.'}
 };
 // QR-Code vom Arbeitsblatt: index.html?c=417&t=0 füllt Code und Turm vor
 const QP=new URLSearchParams(location.search),QT=QP.has('t')?parseInt(QP.get('t')):-1;
 if(!S&&/^\d{3}$/.test(QP.get('c')||'')){$('#code').value=QP.get('c');if(QT>=0&&QT<8)$('#go1').textContent='Turm '+NAMES[QT]+' starten'}
+/* ---------- Turm selbst benennen (mit Filter) ---------- */
+const BAD=['arsch','fick','fuck','fotz','hure','nutt','schlamp','wichs','penis','pimmel','schwanz','titt','mös','moes','muschi','sex','porn','kack','scheis','schei','piss','kotz','furz','popo','spast','mongo','behinder','opfer','nazi','hitler','heil','jude','neger','nigg','kanak','schwul','lesb','homo','gay','idiot','depp','trottel','dumm','doof','hässlich','haessl','stink','töt','toet','mord','kill','waffe','bomb','droge','kiff','sauf','bitch','shit','cock','hoden','bumse','lutsch','anal','anus','vagina','busen','nackt','kaiser','lehrer','schule','hdf','fresse','maul','hurens','missgeburt','bastard','schwein','pisser','knecht','kacke','aids','krebs','corona','isis','terror','satan','teufel','gott','allah','jesus'];
+function nameOk(v){
+  const n=v.toLowerCase().replace(/[\s\-]/g,'');
+  if(!/^[A-Za-zÄÖÜäöüß]+([ \-][A-Za-zÄÖÜäöüß]+)?$/.test(v))return 'Nur Buchstaben, höchstens zwei Wörter.';
+  if(n.length<3||v.length>14)return 'Der Name braucht 3 bis 14 Buchstaben.';
+  if(/(.)\1\1/.test(n)||!/[aeiouäöüy]/.test(n)||/[^aeiouäöüy]{7}/.test(n))return 'Das ist kein richtiger Name. Probiert einen anderen.';
+  const flat=n.replace(/(.)\1+/g,'$1');
+  if(BAD.some(b=>n.includes(b)||flat.includes(b)))return 'Dieser Name geht nicht. Wählt einen anderen.';
+  return ''}
+function nameStep(){
+  $('#j1').style.display='none';$('#j2').style.display='none';$('#j3').style.display='block';$('#msg').textContent='';
+  $('#skip3').textContent='Name „'+NAMES[S.slot]+'“ behalten';
+  const done=nm=>{S.nm=nm;sessionStorage.setItem('tw',JSON.stringify(S));startGame()};
+  $('#skip3').onclick=()=>done('');
+  $('#go3').onclick=()=>{const v=$('#nm').value.trim().replace(/\s+/g,' ');const e=nameOk(v);if(e){$('#msg').textContent=e;return}
+    done(v.split(/([ \-])/).map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(''))};
+}
 function showSlots(room,taken){
   $('#msg').textContent='';$('#j1').style.display='none';$('#j2').style.display='block';
   const box=$('#slots');box.innerHTML='';
@@ -177,7 +202,7 @@ function showSlots(room,taken){
     b.onclick=async()=>{const tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
       const j=await api('join',{room,slot:i,tok}).catch(()=>({err:1}));
       if(j.err){$('#msg').textContent='Dieser Turm ist schon vergeben.';b.disabled=true;return}
-      S={room,slot:i,tok};sessionStorage.setItem('tw',JSON.stringify(S));startGame()};
+      S={room,slot:i,tok};sessionStorage.setItem('tw',JSON.stringify(S));nameStep()};
     box.appendChild(b)});
 }
 
@@ -202,7 +227,7 @@ async function startMic(){
 /* ---------- Spiel ---------- */
 function startGame(){
   $('#join').style.display='none';$('#game').style.display='flex';
-  $('#tname').textContent='Turm '+NAMES[S.slot];$('#tname').style.color=COLS[S.slot];
+  $('#tname').textContent='Turm '+(S.nm||NAMES[S.slot]);$('#tname').style.color=COLS[S.slot];
   const box=$('#panels');box.innerHTML='';panels.length=0;
   for(let i=0;i<2;i++){const el=document.createElement('div');el.className='panel';
     el.innerHTML='<div class="sd">'+(i?'rechts':'links')+'</div><div class="ctx"></div><div class="q"></div><div class="hint"></div><div class="ans"></div><div class="body"></div>';
@@ -306,7 +331,7 @@ function loop(){
 async function net(){
   const send=evq,sendLg=lgq.splice(0,30);evq=[];
   try{
-    const j=await api('p',{room:S.room,slot:S.slot,tok:S.tok,db:Math.round(db*10)/10,heat,mic,fz:Date.now()<frozenUntil?1:0,up,wp:weapon,ev:send,lg:sendLg});
+    const j=await api('p',{room:S.room,slot:S.slot,tok:S.tok,db:Math.round(db*10)/10,heat,mic,fz:Date.now()<frozenUntil?1:0,up,wp:weapon,nm:S.nm||'',ev:send,lg:sendLg});
     if(j.err){if(j.err=='neu'||j.err=='vergeben'||j.err=='raum'){const r=await api('join',S).catch(()=>({err:1}));if(r.err&&j.err=='raum'){sessionStorage.removeItem('tw');location.reload();return}}}
     else if(j.st){const o=st;st=j.st;
       if(o.ph!='play'&&st.ph=='play')panels.forEach(p=>{p.t0=Date.now()});

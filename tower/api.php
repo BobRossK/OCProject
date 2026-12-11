@@ -97,7 +97,7 @@ if ($a === 'w') {
         $s['wt'] = $now;
         $pl = array();
         foreach ($s['players'] as $slot => $p) {
-            $pl[$slot] = array('db' => $p['db'], 'heat' => $p['heat'], 'mic' => $p['mic'], 'fz' => $p['fz'], 'up' => isset($p['up']) ? $p['up'] : 0, 'wp' => isset($p['wp']) ? $p['wp'] : 'krist', 'age' => round($now - $p['seen'], 1));
+            $pl[$slot] = array('db' => $p['db'], 'heat' => $p['heat'], 'mic' => $p['mic'], 'fz' => $p['fz'], 'up' => isset($p['up']) ? $p['up'] : 0, 'wp' => isset($p['wp']) ? $p['wp'] : 'krist', 'nm' => isset($p['nm']) ? $p['nm'] : '', 'age' => round($now - $p['seen'], 1));
         }
         $res['players'] = $pl;
         $res['ev'] = $s['ev'];
@@ -133,7 +133,8 @@ if ($a === 'w') {
                         'mic' => empty($in['mic']) ? 0 : 1,
                         'fz' => empty($in['fz']) ? 0 : 1,
                         'up' => isset($in['up']) ? max(0, min(5, (int)$in['up'])) : 0,
-                        'wp' => isset($in['wp']) ? preg_replace('/[^a-z]/', '', substr((string)$in['wp'], 0, 8)) : 'krist'
+                        'wp' => isset($in['wp']) ? preg_replace('/[^a-z]/', '', substr((string)$in['wp'], 0, 8)) : 'krist',
+                        'nm' => isset($in['nm']) ? (string)preg_replace('/^(.{0,14}).*$/us', '$1', trim((string)preg_replace('/[^\p{L} \-]/u', '', (string)$in['nm']))) : ''
                     );
                     if (isset($in['ev']) && is_array($in['ev'])) {
                         foreach (array_slice($in['ev'], 0, 20) as $e) {
@@ -154,7 +155,7 @@ if ($a === 'w') {
                         foreach (array_slice($in['lg'], 0, 30) as $e) {
                             if (!is_array($e)) continue;
                             $ln = @json_encode(array(
-                                'ts' => time(), 's' => $slot,
+                                'ts' => time(), 's' => $slot, 'nm' => $s['players'][$k]['nm'],
                                 'sd' => (isset($e['sd']) && $e['sd'] === 'R') ? 'R' : 'L',
                                 'lv' => isset($e['lv']) ? max(0, min(4, (int)$e['lv'])) : 0,
                                 'k' => isset($e['k']) ? preg_replace('/[^A-Za-z0-9]/', '', substr((string)$e['k'], 0, 8)) : '',

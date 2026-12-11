@@ -31,6 +31,9 @@ const Q=new URLSearchParams(location.search),DEMO=Q.has('demo');
 const cv=document.getElementById('c'),x=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 const NAMES=['Falke','Wolf','Luchs','Adler','Fuchs','Bär','Otter','Rabe'];
+// Selbst gewählte Turmnamen; Tasten 1–8 blenden einen Namen an der Wand aus (zurück auf den Standardnamen)
+const CUST=NAMES.map(()=>''),HIDE=NAMES.map(()=>false);const TN=i=>(!HIDE[i]&&CUST[i])||NAMES[i];
+addEventListener('keydown',e=>{const n=parseInt(e.key);if(n>=1&&n<=8)HIDE[n-1]=!HIDE[n-1]});
 const COLS=['#ff5d5d','#ffa53d','#ffe14d','#7be36d','#3fd6c8','#5aa9ff','#b48bff','#ff7fd2'];
 const PATH=[[-.05,.25],[.79,.25],[.79,.54],[.15,.54],[.15,.83],[.9,.83]];
 const SLOTS=[[.14,.45],[.36,.45],[.58,.45],[.91,.47],[.34,.74],[.56,.74],[.78,.74],[.05,.77]];
@@ -171,7 +174,7 @@ function handle(ev){
   const t=G.towers[ev.s];if(!t)return;
   if(ev.t=='a'){if(ev.k){const s=G.stats[ev.k]=G.stats[ev.k]||{n:0,ok:0};s.n++;if(ev.ok)s.ok++}
     if(ev.ok&&G.ph=='play')fire(ev.s)}
-  else if(ev.t=='ice'){if(!G.iceUsed){G.iceUsed=true;G.slow=10;banner('Eisstrahl!','Turm '+NAMES[ev.s]+' friert die Geister ein.','#bff1ff');beep(1200,.8,'sine',.05)}}
+  else if(ev.t=='ice'){if(!G.iceUsed){G.iceUsed=true;G.slow=10;banner('Eisstrahl!','Turm '+TN(ev.s)+' friert die Geister ein.','#bff1ff');beep(1200,.8,'sine',.05)}}
   else if(ev.t=='broke'){t.smoke=6;const p=tpos(ev.s);burst(p[0],p[1]-U()*5,'#888888',40,1);text(p[0],p[1]-U()*16,'Tipp-Joker zerstört','#dddddd',2)}
 }
 function update(dt){
@@ -286,7 +289,7 @@ function drawTower(i){
   x.save();x.translate(p[0],p[1]);
   x.fillStyle='rgba(0,0,0,.3)';ell(u*1.4,u*.5,u*5,u*1.7);
   if(!t.on){x.globalAlpha=.75;x.fillStyle='#7a8290';ell(0,0,u*3.2,u*1.2);x.fillStyle='#9aa2b0';ell(0,-u*.4,u*2.8,u*1);x.fillStyle='#5b6270';for(let q=0;q<5;q++)ell(Math.cos(q*1.26)*u*2,-u*.4+Math.sin(q*1.26)*u*.6,u*.5,u*.3);
-    sign(NAMES[i],u*1.6,true);x.restore();return}
+    sign(TN(i),u*1.6,true);x.restore();return}
   // Lärmring auf dem Boden
   const span=40,lo=thr()-span*.7,lv=t.mic?Math.max(0,Math.min(1,(t.db-lo)/span)):0;
   x.lineWidth=u*.8;x.strokeStyle='rgba(10,30,22,.6)';x.beginPath();x.ellipse(0,u*.2,u*6.2,u*2.5,0,0,6.3);x.stroke();
@@ -345,7 +348,7 @@ function drawTower(i){
   if(!g&&t.heat>=5&&Math.random()<.6)G.parts.push({x:p[0]+(Math.random()-.5)*u*1.6,y:p[1]+cy,vx:(Math.random()-.5)*u*4,vy:-u*(9+t.heat),l:1,d:1.5,c:Math.random()<.5?'#ffb000':'#ff5a1a',r:u*(.35+t.heat*.05)});
   if(t.smoke>0&&Math.random()<.5)G.parts.push({x:p[0],y:p[1]-h,vx:(Math.random()-.5)*u*3,vy:-u*8,l:1,d:.8,c:'#777777',r:u*.9});
   if(t.fz){x.fillStyle='rgba(205,235,255,.9)';for(let q=-2;q<=2;q++){x.beginPath();x.moveTo(q*u*1.2-u*.3,-h-u*.1);x.lineTo(q*u*1.2,-h+u*(1+Math.abs(q)*.3));x.lineTo(q*u*1.2+u*.3,-h-u*.1);x.fill()}}
-  sign(NAMES[i]+(t.mic?'':' · kein Mikro'),u*1.5,false,g,t.fz?'eingefroren':'');
+  sign(TN(i)+(t.mic?'':' · kein Mikro'),u*1.5,false,g,t.fz?'eingefroren':'');
   x.restore();
 }
 function sign(s,y,dim,g,sub){const u=U();x.font=`700 ${u*1.9}px "Trebuchet MS",sans-serif`;const w=x.measureText(s).width+u*1.8;
@@ -466,7 +469,7 @@ function report(){
 function pub(){return{ph:G.ph,lv:G.lv,thr:thr(),run:G.run,iceUsed:G.iceUsed,tarn:G.tarn}}
 function apply(j){
   const pl=j.players||{};
-  G.towers.forEach((t,i)=>{const p=pl[i];t.on=!!p&&p.age<8;if(t.on){if(p.up>t.up){const q=tpos(i);burst(q[0],q[1]-U()*6,'#ffe14d',36,.9,true);text(q[0],q[1]-U()*16,'Stärker!','#ffe14d',2.6)}if(p.wp&&p.wp!=t.wp&&t.wp){const q=crystalPos(i);burst(q[0],q[1],COLS[i],30,.9,true);text(q[0],q[1]-U()*4,'Neue Waffe!',COLS[i],2.4)}t.up=p.up||0;t.wp=p.wp||'krist';t.db=p.db;t.heat=p.heat;t.mic=p.mic;t.fz=p.fz;t.loud=!!p.mic&&p.db>thr()&&G.ph=='play'}else t.loud=false});
+  G.towers.forEach((t,i)=>{const p=pl[i];t.on=!!p&&p.age<8;if(t.on){CUST[i]=p.nm||'';if(p.up>t.up){const q=tpos(i);burst(q[0],q[1]-U()*6,'#ffe14d',36,.9,true);text(q[0],q[1]-U()*16,'Stärker!','#ffe14d',2.6)}if(p.wp&&p.wp!=t.wp&&t.wp){const q=crystalPos(i);burst(q[0],q[1],COLS[i],30,.9,true);text(q[0],q[1]-U()*4,'Neue Waffe!',COLS[i],2.4)}t.up=p.up||0;t.wp=p.wp||'krist';t.db=p.db;t.heat=p.heat;t.mic=p.mic;t.fz=p.fz;t.loud=!!p.mic&&p.db>thr()&&G.ph=='play'}else t.loud=false});
   (j.ev||[]).forEach(handle);
   const on=G.towers.filter(t=>t.on&&t.mic);document.getElementById('dbV').textContent=on.length?'Mittel gerade: '+Math.round(on.reduce((a,t)=>a+t.db,0)/on.length)+' dB':'';
 }

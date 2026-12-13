@@ -40,3 +40,11 @@ Nach dem Anmelden gibt jede Gruppe ihrem Turm einen Namen (3 bis 14 Buchstaben,
 höchstens zwei Wörter, Wortfilter). Passt ein Name trotzdem nicht: an der Wand
 die Taste 1 bis 8 drücken, dann zeigt dieser Turm wieder seinen Standardnamen.
 In der Lehreransicht steht der eigene Name mit dem Standardnamen in Klammern.
+
+ANDERE FÄCHER: FRAGENSÄTZE (MULTIPLE CHOICE)
+--------------------------------------------
+In der Lehreransicht unter "Fragensätze" einen Satz anlegen (Textformat mit
+# Stufe, Frage, * richtig, - falsch, ? Tipp). Die Liste zeigt je Satz den Link
+zur Wand, z. B. wand.html?set=erdkunde&raum=417. Die iPads melden sich wie
+gewohnt an (gleicher Code, gleiche QR-Codes) und zeigen dann Antwortknöpfe.
+Ohne "set=" läuft weiterhin die Mathe-Fassung.

@@ -20,6 +20,21 @@ if (!is_dir($dir)) {
     @file_put_contents($dir . '/index.html', '');
 }
 
+// ---------- Fragensatz (Multiple Choice) für Wand und iPads abrufen
+function set_read($dir, $id) {
+    $f = $dir . '/set_' . $id . '.php';
+    if (!preg_match('/^[a-z0-9]{1,24}$/', $id) || !file_exists($f)) return null;
+    $t = file($f);
+    $x = json_decode(isset($t[1]) ? $t[1] : '', true);
+    return is_array($x) ? $x : null;
+}
+if ($a === 'qs') {
+    $x = set_read($dir, isset($in['id']) ? (string)$in['id'] : '');
+    if (!$x) out(array('err' => 'satz'));
+    unset($x['src']);
+    out(array('ok' => 1, 'set' => $x));
+}
+
 // ---------- Lehreransicht: Passwort und Protokolle
 if (strpos($a, 't_') === 0) {
     $pwf = $dir . '/lehrer.php';
@@ -52,6 +67,57 @@ if (strpos($a, 't_') === 0) {
             $list[] = array('id' => basename($f, '.php'), 'zeit' => filemtime($f), 'n' => max(0, count(file($f)) - 1));
         }
         out(array('ok' => 1, 'list' => $list));
+    }
+    if ($a === 't_sets') {
+        $list = array();
+        foreach (glob($dir . '/set_*.php') as $f) {
+            $x = set_read($dir, substr(basename($f, '.php'), 4));
+            if (!$x) continue;
+            $nq = 0; foreach ($x['levels'] as $l) $nq += count($l['q']);
+            $list[] = array('id' => $x['id'], 'titel' => $x['titel'], 'nl' => count($x['levels']), 'nq' => $nq, 'zeit' => filemtime($f));
+        }
+        out(array('ok' => 1, 'list' => $list));
+    }
+    if ($a === 't_setget') {
+        $x = set_read($dir, isset($in['id']) ? (string)$in['id'] : '');
+        if (!$x) out(array('err' => 'satz'));
+        out(array('ok' => 1, 'set' => $x));
+    }
+    if ($a === 't_setdel') {
+        $sid = isset($in['id']) ? (string)$in['id'] : '';
+        if (preg_match('/^[a-z0-9]{1,24}$/', $sid)) @unlink($dir . '/set_' . $sid . '.php');
+        out(array('ok' => 1));
+    }
+    if ($a === 't_setsave') {
+        $cut = function ($v, $n) { return (string)preg_replace('/^(.{0,' . $n . '}).*$/us', '$1', trim(strip_tags((string)$v))); };
+        $titel = $cut(isset($in['titel']) ? $in['titel'] : '', 60);
+        $lv = array();
+        if (isset($in['levels']) && is_array($in['levels'])) foreach (array_slice($in['levels'], 0, 5) as $l) {
+            if (!is_array($l) || !isset($l['q']) || !is_array($l['q'])) continue;
+            $qs = array();
+            foreach (array_slice($l['q'], 0, 200) as $q) {
+                if (!is_array($q) || !isset($q['a']) || !is_array($q['a'])) continue;
+                $an = array();
+                foreach (array_slice($q['a'], 0, 6) as $x) { $x = $cut($x, 60); if ($x !== '') $an[] = $x; }
+                $qt = $cut(isset($q['q']) ? $q['q'] : '', 160);
+                if ($qt === '' || count($an) < 2) continue;
+                $qs[] = array('q' => $qt, 'a' => $an, 'h' => $cut(isset($q['h']) ? $q['h'] : '', 120));
+            }
+            if (count($qs) >= 2) $lv[] = array('t' => $cut(isset($l['t']) ? $l['t'] : '', 40), 'boss' => empty($l['boss']) ? 0 : 1, 'q' => $qs);
+        }
+        if ($titel === '' || !count($lv)) out(array('err' => 'leer'));
+        $sid = isset($in['id']) ? (string)$in['id'] : '';
+        if (!preg_match('/^[a-z0-9]{1,24}$/', $sid) || !file_exists($dir . '/set_' . $sid . '.php')) {
+            $base = substr(preg_replace('/[^a-z0-9]/', '', strtolower(strtr($titel, array('ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss', 'Ä' => 'ae', 'Ö' => 'oe', 'Ü' => 'ue')))), 0, 16);
+            if ($base === '') $base = 'satz';
+            $sid = $base; $n = 2;
+            while (file_exists($dir . '/set_' . $sid . '.php')) $sid = $base . ($n++);
+        }
+        $src = isset($in['src']) ? substr((string)$in['src'], 0, 200000) : '';
+        $js = json_encode(array('id' => $sid, 'titel' => $titel, 'levels' => $lv, 'src' => $src));
+        if ($js === false) out(array('err' => 'leer'));
+        file_put_contents($dir . '/set_' . $sid . '.php', "<?php exit; ?>\n" . $js . "\n", LOCK_EX);
+        out(array('ok' => 1, 'id' => $sid));
     }
     $id = isset($in['id']) ? (string)$in['id'] : '';
     if (!preg_match('/^log_[0-9_]+$/', $id) || !file_exists($dir . '/' . $id . '.php')) out(array('err' => 'runde'));
@@ -160,9 +226,10 @@ if ($a === 'w') {
                                 'lv' => isset($e['lv']) ? max(0, min(4, (int)$e['lv'])) : 0,
                                 'k' => isset($e['k']) ? preg_replace('/[^A-Za-z0-9]/', '', substr((string)$e['k'], 0, 8)) : '',
                                 'sub' => isset($e['sub']) ? preg_replace('/[^A-Za-z0-9]/', '', substr((string)$e['sub'], 0, 14)) : '',
-                                'q' => isset($e['q']) ? substr(strip_tags((string)$e['q']), 0, 240) : '',
-                                'a' => isset($e['a']) ? substr(strip_tags((string)$e['a']), 0, 16) : '',
-                                'g' => isset($e['g']) ? substr(strip_tags((string)$e['g']), 0, 16) : '',
+                                'q' => isset($e['q']) ? substr(strip_tags((string)$e['q']), 0, 400) : '',
+                                'set' => (isset($s['state']['set']) && preg_match('/^[a-z0-9]{1,24}$/', (string)$s['state']['set'])) ? (string)$s['state']['set'] : '',
+                                'a' => isset($e['a']) ? substr(strip_tags((string)$e['a']), 0, 130) : '',
+                                'g' => isset($e['g']) ? substr(strip_tags((string)$e['g']), 0, 130) : '',
                                 'ok' => empty($e['ok']) ? 0 : 1,
                                 'ms' => isset($e['ms']) ? max(0, min(900000, (int)$e['ms'])) : 0,
                                 'tr' => isset($e['tr']) ? max(1, min(99, (int)$e['tr'])) : 1,

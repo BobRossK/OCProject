@@ -44,6 +44,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .pad button:active{background:#2f55b0}
 .pad .ok{grid-column:span 3;background:#17a85b}
 .pre{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mc{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mc button{padding:14px 16px;border-radius:14px;background:#1b2c57;font-size:22px;font-weight:700;color:inherit;border:0;text-align:left;line-height:1.25}
+.mc button.dead{opacity:.25;text-decoration:line-through}
 .pre button{padding:20px;border-radius:14px;background:#1b2c57;font-size:26px;font-weight:700}
 .panel.good{animation:good .5s}
 .panel.bad{animation:bad .5s}
@@ -126,7 +129,20 @@ function gG(){const p=pick([5,10,20,25,50]);const G=PSTEP[p]*ri(2,p==50?30:10);c
   return{k:'G',s:'G'+p,pre:'G',steps:[{q:`${p} % sind ${fmt(P)} €.<br>Wie viel sind 100 %?`,a:G,unit:'€',hint:`${p} % mal ${100/p} = 100 %`}]}}
 function gp(){const pct=pick([10,20,25,30,40,50,75]);const den=100/gcd(pct,100);const G=den*ri(1,den<=2?20:6);const part=G*pct/100;
   return{k:'p',s:'p'+pct,pre:'p',steps:[{q:`${part} von ${G} ${pick(['Kindern','Losen','Punkten','Äpfeln'])}.<br>Wie viel Prozent?`,a:pct,unit:'%',hint:`${part}/${G} = ${pct/gcd(pct,100)}/${den}`}]}}
+/* ---------- Parallelversion: Multiple-Choice-Fragensatz ---------- */
+let SET=null,setBusy=false;const decks={};
+const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function mcTask(lv){
+  lv=Math.min(lv,SET.levels.length-1);const L=SET.levels[lv],busy=panels.map(p=>p.task&&p.task.mc?p.task.s:'');
+  if(!decks[lv]||!decks[lv].length)decks[lv]=shuf(L.q.map((q,i)=>i));
+  let n=decks[lv].findIndex(i=>!busy.includes('f'+lv+'x'+i));if(n<0)n=0;const i=decks[lv].splice(n,1)[0],q=L.q[i];
+  return{k:'mc'+lv,s:'f'+lv+'x'+i,mc:true,steps:[{q:escH(q.q),a:q.a[0],hint:q.h||'',opts:shuf(q.a.slice())}]}}
+async function loadSet(id){if(setBusy)return;setBusy=true;
+  try{const j=await api('qs',{id});if(j.ok){SET=j.set;for(const k in decks)delete decks[k];panels.forEach(p=>{p.task=null});panels.forEach(newTask)}}catch(e){}
+  setBusy=false}
 function gen(lv){
+  if(SET)return mcTask(lv);
   if(lv==0){const t=ri(0,2);
     if(t==0){const a=ri(2,9),b=ri(2,9);return{k:'kopf',s:'einmaleins',steps:[{q:`${a} · ${b}`,a:a*b,hint:`${a} · ${b-1} = ${a*(b-1)}, dann + ${a}`}]}}
     if(t==1){const a=ri(11,59),b=ri(11,40);return{k:'kopf',s:'plus',steps:[{q:`${a} + ${b}`,a:a+b,hint:'Erst die Zehner, dann die Einer.'}]}}
@@ -238,16 +254,20 @@ function startGame(){
 }
 const PRE={P:'Prozentwert',G:'Grundwert',p:'Prozentsatz'};
 function logA(p,ok,given,correct,sub){const t=p.task,s=t.steps[p.step];
-  lgq.push({sd:p.side,lv:Math.min(st.lv,4),k:t.k,sub:sub||(t.s+(t.steps.length>1?(p.step+1):'')),q:((t.ctx?t.ctx+' | ':'')+s.q).replace(/<br>/g,' ').slice(0,90),
+  lgq.push({sd:p.side,lv:Math.min(st.lv,4),k:t.k,sub:sub||(t.s+(t.steps.length>1?(p.step+1):'')),q:((t.ctx?t.ctx+' | ':'')+s.q).replace(/<br>/g,' ').slice(0,t.mc?170:90),
     a:String(correct),g:String(given),ok:ok?1:0,ms:Date.now()-p.t0,tr:p.wrong+1,st:p.step,h:p.showHint?1:0})}
-function newTask(p){p.t0=Date.now();p.task=gen(Math.min(st.lv,4));p.step=0;p.pre=!!p.task.pre;p.input='';p.wrong=0;p.showHint=false;render(p)}
+function newTask(p){p.t0=Date.now();p.task=gen(Math.min(st.lv,4));p.step=0;p.pre=!!p.task.pre;p.input='';p.wrong=0;p.showHint=false;p.dead=[];render(p)}
 function render(p){
   const el=p.el,t=p.task,s=t.steps[p.step];
   el.querySelector('.ctx').textContent=t.ctx||(p.pre?'Was ist gesucht?':'');
   el.querySelector('.q').innerHTML=s.q;
   el.querySelector('.hint').textContent=p.showHint?s.hint:'';
   const ans=el.querySelector('.ans'),body=el.querySelector('.body');
-  if(p.pre){ans.style.display='none';body.className='body pre';body.innerHTML='';
+  if(t.mc){ans.style.display='none';body.className='body mc';body.innerHTML='';
+    s.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;const dead=p.dead.includes(o);if(dead)b.className='dead';
+      b.addEventListener('pointerdown',e=>{e.preventDefault();if(dead||locked(p))return;const ok=o===s.a;logA(p,ok,o,s.a);
+        if(ok){flash(p,'good');p.wrong=0;p.showHint=false;reward(p)}else{p.dead.push(o);wrongAns(p)}});body.appendChild(b)});
+  }else if(p.pre){ans.style.display='none';body.className='body pre';body.innerHTML='';
     [['P','Prozentwert'],['G','Grundwert'],['p','Prozentsatz']].forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;
       b.addEventListener('pointerdown',e=>{e.preventDefault();if(locked(p))return;logA(p,k==t.pre,l,PRE[t.pre],'zuordnen');if(k==t.pre){p.pre=false;p.wrong=0;p.t0=Date.now();flash(p,'good');render(p)}else wrongAns(p)});body.appendChild(b)});
   }else{ans.style.display='';ans.innerHTML=(p.input||'&nbsp;')+(s.unit?`<small>${s.unit}</small>`:'');
@@ -265,16 +285,19 @@ function key(p,k){
   render(p);
 }
 function flash(p,c){p.el.classList.remove('good','bad');void p.el.offsetWidth;p.el.classList.add(c)}
+function reward(p){
+    heat=Math.min(10,heat+1);streak++;coins+=1+(heat>=5?1:0);
+    if(streak>=5&&!shield){shield=true;streak=0}
+    if(broken>0){broken--;if(broken==0)hintHeat=0}
+    evq.push({t:'a',k:p.task.k,ok:1});newTask(p);
+}
 function check(p){
   const s=p.task.steps[p.step],v=parseFloat(p.input.replace(',','.'));
   const ok=Math.abs(v-s.a)<1e-6;logA(p,ok,p.input,fmt(s.a));
   if(ok){
     flash(p,'good');p.input='';p.wrong=0;p.showHint=false;
     if(p.step<p.task.steps.length-1){p.step++;p.t0=Date.now();render(p);return}
-    heat=Math.min(10,heat+1);streak++;coins+=1+(heat>=5?1:0);
-    if(streak>=5&&!shield){shield=true;streak=0}
-    if(broken>0){broken--;if(broken==0)hintHeat=0}
-    evq.push({t:'a',k:p.task.k,ok:1});newTask(p);
+    reward(p);
   }else wrongAns(p);
 }
 function wrongAns(p){
@@ -287,7 +310,7 @@ function wrongAns(p){
 }
 $('#bHint').onclick=()=>{
   if(broken>0||st.ph!='play')return;
-  hintHeat+=34;panels.forEach(p=>{p.showHint=true;render(p)});
+  hintHeat+=34;panels.forEach(p=>{p.showHint=true;if(p.task&&p.task.mc){const s=p.task.steps[0];shuf(s.opts.filter(o=>o!==s.a&&!p.dead.includes(o))).slice(0,Math.max(0,s.opts.length-2-p.dead.length)).forEach(o=>p.dead.push(o))}render(p)});
   if(hintHeat>=100){broken=3;evq.push({t:'broke'});panels.forEach(p=>{p.showHint=false;render(p)})}
 };
 $('#bIce').onclick=()=>{if(st.iceUsed||coins<10||st.ph!='play')return;coins-=10;evq.push({t:'ice'});st.iceUsed=true};
@@ -334,6 +357,7 @@ async function net(){
     const j=await api('p',{room:S.room,slot:S.slot,tok:S.tok,db:Math.round(db*10)/10,heat,mic,fz:Date.now()<frozenUntil?1:0,up,wp:weapon,nm:S.nm||'',ev:send,lg:sendLg});
     if(j.err){if(j.err=='neu'||j.err=='vergeben'||j.err=='raum'){const r=await api('join',S).catch(()=>({err:1}));if(r.err&&j.err=='raum'){sessionStorage.removeItem('tw');location.reload();return}}}
     else if(j.st){const o=st;st=j.st;
+      if(st.set&&(!SET||SET.id!=st.set))loadSet(st.set);else if(!st.set&&SET){SET=null;panels.forEach(newTask)}
       if(o.ph!='play'&&st.ph=='play')panels.forEach(p=>{p.t0=Date.now()});
       if(lastRun!==null&&st.run!=lastRun){weapon='krist';owned=['krist'];heat=0;coins=0;up=0;shield=false;streak=0;hintHeat=0;broken=0;lastTarn=0}
       lastRun=st.run;

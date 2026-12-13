@@ -43,6 +43,15 @@ const LEVELS=[
   {n:'Level 3 · Klasse 6',dur:230,hp:14,iv:2.2,thr:-27,col:'#ffb85a'},
   {n:'Level 4 · Klasse 7: Prozent',dur:280,hp:12,iv:3.4,thr:-30,col:'#ff8fd8'},
   {n:'Endgegner · Rabatt und Steuer',boss:1,thr:-30,col:'#ff7a7a'}];
+// Parallelversion: wand.html?set=<Fragensatz> lädt Multiple-Choice-Fragen statt Mathe
+const SETID=(new URLSearchParams(location.search).get('set')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24);let SETT='',SETERR='';
+if(SETID)fetch('api.php?a=qs',{method:'POST',body:JSON.stringify({id:SETID})}).then(r=>r.json()).then(j=>{
+  if(!j.ok){SETERR='Fragensatz „'+SETID+'“ nicht gefunden';return}
+  const T=LEVELS.slice(0,4),C=T.map(l=>l.col);LEVELS.length=0;SETT=j.set.titel;
+  j.set.levels.forEach((l,i)=>{const b=T[Math.min(i,3)];
+    LEVELS.push(l.boss?{n:'Endgegner · '+l.t,boss:1,thr:-30,col:'#ff7a7a'}:{n:'Level '+(i+1)+' · '+l.t,dur:b.dur,hp:b.hp,iv:b.iv,thr:b.thr,col:C[Math.min(i,3)]});
+    KIND['mc'+i]=l.t});
+}).catch(()=>{SETERR='Fragensatz konnte nicht geladen werden'});
 const KIND={kopf:'Kopfrechnen (Grundschule)',stellen:'Stellenwert (Klasse 5)',bruch:'Brüche und Komma (Klasse 6)',P:'Prozentwert',G:'Grundwert',p:'Prozentsatz',rabatt:'Rabatt',steuer:'Mehrwertsteuer'};
 const KCOL={kopf:'#8fe87a',stellen:'#5fe0d2',bruch:'#ffb85a',P:'#5aa9ff',G:'#ffe14d',p:'#ff8fd8',rabatt:'#ff8a5d',steuer:'#b48bff'};
 const TINTS=['#ffffff','#e6fff3','#efe6ff','#fff0dc','#e0f3ff','#ffe6f1','#f4ffd9'];
@@ -132,7 +141,7 @@ function spawn(hpMul,boss){
 function startLevel(lv){
   G.lv=lv;G.t=0;G.enemies=[];G.shots=[];G.bolts=[];G.base=10;G.alarm=0;G.tarnOk=true;G.iceUsed=false;G.slow=0;G.spawnT=2;G.boss=null;G.ph='play';
   G.lvMarks.push(G.noiseLog.length);
-  banner(LEVELS[lv].n,lv==4?'Der Schild bricht nur, wenn alle Türme treffen.':'',LEVELS[lv].col);beep(440,.5,'triangle',.06);
+  banner(LEVELS[lv].n,LEVELS[lv].boss?'Der Schild bricht nur, wenn alle Türme treffen.':'',LEVELS[lv].col);beep(440,.5,'triangle',.06);
   if(LEVELS[lv].boss)spawn(1,true);
 }
 function endLevel(){
@@ -448,6 +457,7 @@ function lobby(){
   const url=DEMO?'obergunzburg.de/tower':(location.host+location.pathname.replace(/[^/]*$/,'')).replace(/\/$/,'');
   x.fillStyle='#fff';x.font=`700 ${u*4.2}px "Trebuchet MS",sans-serif`;x.fillText(url,W/2,H*.21);
   x.fillStyle='#ffe14d';x.shadowBlur=u*3;x.shadowColor='#ffb000';x.font=`900 ${u*8}px "Trebuchet MS",sans-serif`;x.fillText('Code '+ROOM,W/2,H*.305);x.shadowBlur=0;
+  if(SETT||SETERR){x.fillStyle=SETERR?'#ff8a8a':'#fff';x.font=`700 ${u*3}px "Trebuchet MS",sans-serif`;x.shadowBlur=u;x.shadowColor='#000';x.fillText(SETERR||('Thema: '+SETT),W/2,H*.385);x.shadowBlur=0}
   x.fillStyle='#eaf5df';x.font=`600 ${u*2.4}px sans-serif`;x.fillText(G.towers.filter(t=>t.on).length+' Türme sind bereit',W/2,H*.975-u*4);
 }
 function report(){
@@ -466,7 +476,7 @@ function report(){
 }
 
 /* ---------- Netz ---------- */
-function pub(){return{ph:G.ph,lv:G.lv,thr:thr(),run:G.run,iceUsed:G.iceUsed,tarn:G.tarn}}
+function pub(){return{ph:G.ph,lv:G.lv,thr:thr(),run:G.run,iceUsed:G.iceUsed,tarn:G.tarn,set:SETID}}
 function apply(j){
   const pl=j.players||{};
   G.towers.forEach((t,i)=>{const p=pl[i];t.on=!!p&&p.age<8;if(t.on){CUST[i]=p.nm||'';if(p.up>t.up){const q=tpos(i);burst(q[0],q[1]-U()*6,'#ffe14d',36,.9,true);text(q[0],q[1]-U()*16,'Stärker!','#ffe14d',2.6)}if(p.wp&&p.wp!=t.wp&&t.wp){const q=crystalPos(i);burst(q[0],q[1],COLS[i],30,.9,true);text(q[0],q[1]-U()*4,'Neue Waffe!',COLS[i],2.4)}t.up=p.up||0;t.wp=p.wp||'krist';t.db=p.db;t.heat=p.heat;t.mic=p.mic;t.fz=p.fz;t.loud=!!p.mic&&p.db>thr()&&G.ph=='play'}else t.loud=false});

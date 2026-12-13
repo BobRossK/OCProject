@@ -59,6 +59,8 @@ ul{margin:6px 0;padding-left:20px}
 </div>
 
 <div id="vMain" class="hide">
+  <div class="row noprint" style="margin-bottom:12px"><button id="tabA">Auswertung</button><button id="tabS" class="sec">Fragensätze</button></div>
+  <div id="vAus">
   <div class="card noprint">
     <div class="row">
       <label for="runs"><b>Spielrunde</b></label>
@@ -70,7 +72,49 @@ ul{margin:6px 0;padding-left:20px}
     </div>
     <p class="hint" style="margin:10px 0 0">Gespeichert werden nur Turm, Seite (links/rechts) und die Eingaben – keine Namen. Wer wo saß, steht auf Ihrer eigenen Liste.</p>
   </div>
+  <p id="setInfo" class="hint"></p>
   <div id="out"></div>
+  </div>
+
+<div id="vSets" class="hide">
+  <div class="card">
+    <h2 style="margin-top:0">Fragensätze für andere Fächer (Multiple Choice)</h2>
+    <p class="hint">Mit einem Fragensatz läuft dasselbe Spiel mit Ankreuz-Fragen statt Rechenaufgaben. Wand starten, iPads wie gewohnt mit Code oder QR-Code anmelden.</p>
+    <div id="setList"></div>
+    <p><button id="bNewSet">Neuen Fragensatz anlegen</button></p>
+  </div>
+  <div class="card hide" id="setEd">
+    <h2 style="margin-top:0" id="edTitle">Fragensatz</h2>
+    <p><label for="edName"><b>Titel</b> (steht an der Wand)</label><br><input id="edName" maxlength="60" style="font:inherit;padding:8px 10px;border:1px solid #a9b1a6;border-radius:7px;width:100%;max-width:500px"></p>
+    <div class="row" style="align-items:flex-start">
+      <textarea id="edText" spellcheck="false" style="font:14px/1.45 ui-monospace,Consolas,monospace;flex:2;min-width:340px;height:460px;padding:10px;border:1px solid #a9b1a6;border-radius:7px"></textarea>
+      <div style="flex:1;min-width:260px" class="hint">
+        <b>So schreiben Sie die Fragen</b>
+        <pre style="background:#f7f8f4;padding:10px;border-radius:7px;white-space:pre-wrap;font:13px/1.45 ui-monospace,Consolas,monospace"># Titel der Stufe
+Frage in einer Zeile
+* richtige Antwort
+- falsche Antwort
+- falsche Antwort
+? Tipp (freiwillig)
+
+Nächste Frage
+* richtig
+- falsch</pre>
+        <ul style="padding-left:18px">
+          <li><b>#</b> beginnt eine neue Stufe (höchstens 5). Die Stufen werden der Reihe nach gespielt.</li>
+          <li><b># Endgegner: Titel</b> macht aus der Stufe den Endgegner.</li>
+          <li><b>*</b> richtige Antwort (genau eine), <b>-</b> falsche Antwort (eine bis fünf). Zwei Antworten ergeben Richtig-oder-falsch-Fragen.</li>
+          <li><b>?</b> Tipp, erscheint nach zwei Fehlern.</li>
+          <li>Die Reihenfolge der Antworten wird auf dem iPad gemischt.</li>
+          <li>Je Stufe am besten 15 oder mehr Fragen, sonst wiederholen sie sich schnell.</li>
+        </ul>
+        <button class="sec" id="bEx">Beispiel einfügen</button>
+      </div>
+    </div>
+    <div id="edMsg" style="margin:10px 0"></div>
+    <div class="row"><button id="bSave">Speichern</button><button class="sec" id="bCancel">Abbrechen</button></div>
+  </div>
+</div>
 </div>
 
 </main>
@@ -81,7 +125,9 @@ const LEVEL=['Grundschule','Klasse 5','Klasse 6','Klasse 7 (Prozent)','Endgegner
 const SP=[['kopf','Kopf&shy;rechnen'],['stellen','Stellen&shy;wert'],['bruch','Brüche, Komma'],['zu','Zuordnen P/G/p'],['P','Prozent&shy;wert'],['G','Grund&shy;wert'],['p','Prozent&shy;satz'],['rabatt','Rabatt'],['steuer','Steuer']];
 const SPN={kopf:'Kopfrechnen',stellen:'Stellenwert',bruch:'Brüche und Komma',zu:'Zuordnen P/G/p',P:'Prozentwert',G:'Grundwert',p:'Prozentsatz',rabatt:'Rabatt',steuer:'Steuer'};
 const SUB={einmaleins:'Einmaleins',plus:'Plus bis 100',minus:'Minus bis 100',mal10:'mal 10 und mal 100',durch10:'durch 10 und durch 100',doppelt:'Verdoppeln',halb:'Halbieren',runden:'Runden auf Zehner',zehnermal:'Zehnerzahl mal Einer',bruchteil:'Bruchteil (1/n von …)',dreiviertel:'3/4 von …',kuerzen:'Kürzen',komma100:'durch 100 mit Komma',inprozent:'Bruch oder Dezimalzahl in Prozent',kommamal:'Kommazahl mal ganze Zahl',zuordnen:'Zuordnen: Was ist gesucht (P, G oder p)?',rabatt1:'Rabatt: Betrag berechnen',rabatt2:'Rabatt: neuer Preis',steuer1:'Steuer: Betrag berechnen',steuer2:'Steuer: Endpreis'};
-function subName(s){if(SUB[s])return SUB[s];const m=/^([PGp])(\d+)$/.exec(s);if(m)return({P:'Prozentwert bei ',G:'Grundwert bei ',p:'Prozentsatz, Ergebnis '})[m[1]]+m[2]+' %';return s}
+let SETINFO=null,FQ={};
+const lvName=l=>(SETINFO&&SETINFO.levels[l])?SETINFO.levels[l].t:LEVEL[l];
+function subName(s){if(SUB[s])return SUB[s];if(FQ[s])return FQ[s];const m=/^([PGp])(\d+)$/.exec(s);if(m)return({P:'Prozentwert bei ',G:'Grundwert bei ',p:'Prozentsatz, Ergebnis '})[m[1]]+m[2]+' %';return s}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 let pw=sessionStorage.getItem('as_lpw')||'',rows=[],runId='',sel=null,setMode=false;
 
@@ -119,7 +165,13 @@ function showMain(list){
 }
 async function load(){runId=$('runs').value;const j=await api('t_get',{id:runId});
   if(!j.ok){$('out').innerHTML='<div class="card err">'+errText(j)+'</div>';if(j.err=='pw'||j.err=='sperre')start();return}
-  rows=j.rows;EIGEN={};rows.forEach(r=>{if(r.nm)EIGEN[r.s]=r.nm});draw()}
+  rows=j.rows;EIGEN={};FQ={};SETINFO=null;rows.forEach(r=>{if(r.nm)EIGEN[r.s]=r.nm;if(/^f\d+x\d+$/.test(r.sub))FQ[r.sub]=r.q});
+  for(let i=SP.length-1;i>=0;i--)if(/^mc/.test(SP[i][0]))SP.splice(i,1);
+  const sid=(rows.find(r=>r.set)||{}).set;
+  if(sid){const q=await api('t_setget',{id:sid});if(q.ok)SETINFO=q.set}
+  for(let i=0;i<5;i++){const t=(SETINFO&&SETINFO.levels[i])?SETINFO.levels[i].t:'Stufe '+(i+1);SP.push(['mc'+i,esc(t)]);SPN['mc'+i]=t}
+  $('setInfo').innerHTML=sid?'Fragensatz: <b>'+esc(SETINFO?SETINFO.titel:sid)+'</b>'+(SETINFO?'':' (inzwischen gelöscht)'):'';
+  draw()}
 $('runs').onchange=()=>{sel=null;load()};
 $('bReload').onclick=async()=>{const j=await api('t_list');if(j.ok)showMain(j.list);else start()};
 $('bPrint').onclick=()=>print();
@@ -127,7 +179,7 @@ $('bDel').onclick=async()=>{if(!runId||!confirm('Diese Spielrunde mit allen Eing
 $('bCsv').onclick=()=>{if(!rows.length)return;
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const L=['Uhrzeit;Turm;Seite;Level;Bereich;Aufgabenart;Aufgabe;Richtig waere;Eingabe;Richtig;Versuch;Sekunden;Tipp'];
-  rows.forEach(r=>L.push([new Date(r.ts*1000).toLocaleTimeString('de-DE'),q((EIGEN[r.s]?EIGEN[r.s]+' / ':'')+(TURM[r.s]||r.s)),r.sd=='R'?'rechts':'links',LEVEL[r.lv],SPN[col(r)],q(subName(r.sub)),q(r.q),q(r.a),q(r.g),r.ok?'ja':'nein',r.tr,(r.ms/1000).toFixed(1).replace('.',','),r.h?'ja':'nein'].join(';')));
+  rows.forEach(r=>L.push([new Date(r.ts*1000).toLocaleTimeString('de-DE'),q((EIGEN[r.s]?EIGEN[r.s]+' / ':'')+(TURM[r.s]||r.s)),r.sd=='R'?'rechts':'links',lvName(r.lv),SPN[col(r)],q(subName(r.sub)),q(r.q),q(r.a),q(r.g),r.ok?'ja':'nein',r.tr,(r.ms/1000).toFixed(1).replace('.',','),r.h?'ja':'nein'].join(';')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}));a.download='aufgabensturm_'+runId+'.csv';a.click()};
 
 // ---------- Auswertung
@@ -170,7 +222,7 @@ function draw(){
     '<span class="gut">ab 80 %</span><span class="mittel">50 bis 79 %</span><span class="schwach">unter 50 %</span><span class="wenig">weniger als 3 Aufgaben</span> Zeile anklicken für Einzelheiten.</p></div>';
 
   // Level je Sitzplatz
-  h+='<div class="card"><h2 style="margin-top:0">Nach Schwierigkeitsstufe</h2><div class="scroll"><table><tr><th>Sitzplatz</th>'+lvs.map(l=>'<th class="c">'+LEVEL[l]+'</th>').join('')+'</tr>';
+  h+='<div class="card"><h2 style="margin-top:0">Nach Schwierigkeitsstufe</h2><div class="scroll"><table><tr><th>Sitzplatz</th>'+lvs.map(l=>'<th class="c">'+lvName(l)+'</th>').join('')+'</tr>';
   seats.forEach(k=>{h+='<tr><td>'+sitzName(k)+'</td>'+lvs.map(l=>cell(stat(by[k].filter(r=>r.lv==l)))).join('')+'</tr>'});
   h+='<tr><th>Klasse gesamt</th>'+lvs.map(l=>cell(stat(rows.filter(r=>r.lv==l)))).join('')+'</tr></table></div></div>';
 
@@ -198,15 +250,71 @@ function detail(k,list){
   h+='<div class="scroll"><table><tr><th>Stufe</th><th>Aufgabenart</th><th class="c">Aufgaben</th><th class="c">1. Versuch richtig</th><th class="c">Fehleingaben</th><th class="c">mittlere Zeit</th><th class="c">mit Tipp</th></tr>';
   const keys=[...new Set(list.map(r=>r.lv+'|'+r.sub))].sort();
   keys.forEach(key=>{const [lv,sub]=key.split('|');const s=stat(list.filter(r=>r.lv==lv&&r.sub==sub));
-    h+='<tr><td>'+LEVEL[lv]+'</td><td>'+esc(subName(sub))+'</td><td class="c">'+s.n+'</td>'+cell({n:s.n,ok:s.ok,q:s.q,sek:0})+'<td class="c">'+s.err+'</td><td class="c">'+sek(s.sek)+'</td><td class="c">'+s.tipp+'</td></tr>'});
+    h+='<tr><td>'+lvName(lv)+'</td><td>'+esc(subName(sub))+'</td><td class="c">'+s.n+'</td>'+cell({n:s.n,ok:s.ok,q:s.q,sek:0})+'<td class="c">'+s.err+'</td><td class="c">'+sek(s.sek)+'</td><td class="c">'+s.tipp+'</td></tr>'});
   h+='</table></div>';
   const f=list.filter(r=>!r.ok);
   h+='<h3>Fehleingaben ('+f.length+')</h3>';
   if(f.length){h+='<div class="scroll"><table><tr><th>Uhrzeit</th><th>Stufe</th><th>Aufgabe</th><th>eingegeben</th><th>richtig wäre</th><th class="c">Versuch</th><th class="c">nach</th></tr>';
-    f.forEach(r=>{h+='<tr><td>'+new Date(r.ts*1000).toLocaleTimeString('de-DE')+'</td><td>'+LEVEL[r.lv]+'</td><td>'+esc(r.q)+'</td><td class="falsch">'+esc(r.g||'(leer)')+'</td><td>'+esc(r.a)+'</td><td class="c">'+r.tr+'.</td><td class="c">'+sek(r.ms/1000)+'</td></tr>'});
+    f.forEach(r=>{h+='<tr><td>'+new Date(r.ts*1000).toLocaleTimeString('de-DE')+'</td><td>'+lvName(r.lv)+'</td><td>'+esc(r.q)+'</td><td class="falsch">'+esc(r.g||'(leer)')+'</td><td>'+esc(r.a)+'</td><td class="c">'+r.tr+'.</td><td class="c">'+sek(r.ms/1000)+'</td></tr>'});
     h+='</table></div>'}else h+='<p>Keine.</p>';
   $('detail').innerHTML=h+'</div>';
 }
+
+// ---------- Fragensätze
+let edId='';
+function tab(sets){$('vAus').classList.toggle('hide',sets);$('vSets').classList.toggle('hide',!sets);$('tabA').className=sets?'sec':'';$('tabS').className=sets?'':'sec';if(sets)loadSets()}
+$('tabA').onclick=()=>tab(false);$('tabS').onclick=()=>tab(true);
+async function loadSets(){const j=await api('t_sets');if(!j.ok){start();return}
+  j.list.sort((a,b)=>a.titel.localeCompare(b.titel));
+  $('setList').innerHTML=j.list.length?'<div class="scroll"><table><tr><th>Titel</th><th class="c">Stufen</th><th class="c">Fragen</th><th>Wand öffnen</th><th></th></tr>'+j.list.map(x=>
+    '<tr><td><b>'+esc(x.titel)+'</b></td><td class="c">'+x.nl+'</td><td class="c">'+x.nq+'</td><td><a href="wand.html?set='+x.id+'&raum=417" target="_blank">wand.html?set='+x.id+'&amp;raum=417</a></td>'+
+    '<td><button class="sec" data-ed="'+x.id+'">Bearbeiten</button> <button class="warn" data-del="'+x.id+'">Löschen</button></td></tr>').join('')+'</table></div>'
+    :'<p>Noch kein Fragensatz angelegt.</p>';
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=async()=>{const q=await api('t_setget',{id:b.dataset.ed});if(q.ok)openEd(q.set)});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Diesen Fragensatz löschen?'))return;await api('t_setdel',{id:b.dataset.del});loadSets()})}
+function openEd(set){edId=set?set.id:'';$('setEd').classList.remove('hide');$('edTitle').textContent=set?'Fragensatz bearbeiten':'Neuer Fragensatz';
+  $('edName').value=set?set.titel:'';$('edText').value=set?(set.src||toText(set)):'';check();$('setEd').scrollIntoView({behavior:'smooth'})}
+function toText(set){return set.levels.map(l=>'# '+(l.boss?'Endgegner: ':'')+l.t+'\n\n'+l.q.map(q=>q.q+'\n* '+q.a[0]+'\n'+q.a.slice(1).map(a=>'- '+a).join('\n')+(q.h?'\n? '+q.h:'')).join('\n\n')).join('\n\n')}
+function parseSet(text){const levels=[],errs=[];let L=null,Q=null;
+  const endQ=()=>{if(!Q)return;const r=Q.r.length,w=Q.w.length;
+    if(r!=1)errs.push('Zeile '+Q.ln+': „'+Q.q+'“ braucht genau eine richtige Antwort (*), hat aber '+r+'.');
+    else if(w<1)errs.push('Zeile '+Q.ln+': „'+Q.q+'“ braucht mindestens eine falsche Antwort (-).');
+    else if(w>5)errs.push('Zeile '+Q.ln+': „'+Q.q+'“ hat mehr als fünf falsche Antworten.');
+    else if(new Set(Q.r.concat(Q.w)).size<r+w)errs.push('Zeile '+Q.ln+': „'+Q.q+'“ hat zweimal dieselbe Antwort.');
+    else L.q.push({q:Q.q,a:Q.r.concat(Q.w),h:Q.h});Q=null};
+  text.split(/\r?\n/).forEach((raw,i)=>{const ln=i+1,t=raw.trim();if(!t){endQ();return}
+    const c=t[0],rest=t.slice(1).trim();
+    if(c=='#'){endQ();const m=/^Endgegner\s*:?\s*(.*)$/i.exec(rest);L={t:(m?(m[1]||'Endgegner'):rest)||'Stufe '+(levels.length+1),boss:m?1:0,q:[],ln};levels.push(L);return}
+    if(!L){L={t:'Stufe 1',boss:0,q:[],ln};levels.push(L)}
+    if(c=='*'||c=='-'||c=='?'){if(!Q){errs.push('Zeile '+ln+': Antwort oder Tipp ohne Frage davor.');return}
+      if(!rest){errs.push('Zeile '+ln+': Hier fehlt der Text.');return}
+      if(c=='*')Q.r.push(rest);else if(c=='-')Q.w.push(rest);else Q.h=rest;
+      if(c!='?'&&rest.length>60)errs.push('Zeile '+ln+': Antwort ist länger als 60 Zeichen.');return}
+    if(Q&&(Q.r.length||Q.w.length))endQ();
+    if(Q)Q.q+=' '+t;else Q={q:t,r:[],w:[],h:'',ln};
+    if(Q.q.length>160)errs.push('Zeile '+ln+': Frage ist länger als 160 Zeichen.')});
+  endQ();
+  if(levels.length>5)errs.push('Es sind höchstens 5 Stufen möglich, hier sind es '+levels.length+'.');
+  levels.forEach(l=>{if(l.q.length<2)errs.push('Stufe „'+l.t+'“ (Zeile '+l.ln+') braucht mindestens zwei gültige Fragen.')});
+  return{levels,errs}}
+function check(){const r=parseSet($('edText').value);
+  const sum=r.levels.map(l=>esc(l.t)+(l.boss?' (Endgegner)':'')+': '+l.q.length+' Fragen').join(' · ');
+  const knapp=r.levels.filter(l=>l.q.length>=2&&l.q.length<10).map(l=>esc(l.t));
+  $('edMsg').innerHTML=(sum?'<p><b>'+r.levels.length+' Stufen</b> – '+sum+'</p>':'')+
+    (r.errs.length?'<ul class="err">'+r.errs.slice(0,12).map(e=>'<li>'+esc(e)+'</li>').join('')+(r.errs.length>12?'<li>… und '+(r.errs.length-12)+' weitere</li>':'')+'</ul>':'')+
+    (knapp.length?'<p class="hint">Wenige Fragen in: '+knapp.join(', ')+'. Sie wiederholen sich im Spiel schnell.</p>':'');
+  return r}
+$('edText').oninput=check;
+$('bNewSet').onclick=()=>openEd(null);$('bCancel').onclick=()=>$('setEd').classList.add('hide');
+$('bEx').onclick=()=>{if($('edText').value.trim()&&!confirm('Der vorhandene Text wird ersetzt.'))return;
+  if(!$('edName').value)$('edName').value='Beispiel Erdkunde';
+  $('edText').value='# Hauptstädte\n\nWie heißt die Hauptstadt von Frankreich?\n* Paris\n- Lyon\n- Marseille\n- Brüssel\n? Dort steht der Eiffelturm.\n\nWie heißt die Hauptstadt von Italien?\n* Rom\n- Mailand\n- Venedig\n- Neapel\n\nWie heißt die Hauptstadt von Österreich?\n* Wien\n- Salzburg\n- Graz\n- Innsbruck\n\n# Richtig oder falsch\n\nDie Donau fließt durch Bayern.\n* richtig\n- falsch\n\nDie Zugspitze ist der höchste Berg Europas.\n* falsch\n- richtig\n? Der höchste Berg der Alpen ist der Mont Blanc.\n\n# Endgegner: Kontinente\n\nAuf welchem Kontinent liegt Ägypten?\n* Afrika\n- Asien\n- Europa\n\nAuf welchem Kontinent liegt Brasilien?\n* Südamerika\n- Afrika\n- Nordamerika\n';check()};
+$('bSave').onclick=async()=>{const r=check(),titel=$('edName').value.trim();
+  if(!titel){alert('Bitte einen Titel eingeben.');return}
+  if(r.errs.length||!r.levels.length){alert('Bitte zuerst die rot markierten Fehler beheben.');return}
+  const j=await api('t_setsave',{id:edId,titel,levels:r.levels.map(l=>({t:l.t,boss:l.boss,q:l.q})),src:$('edText').value});
+  if(!j.ok){alert(errText(j));return}
+  $('setEd').classList.add('hide');loadSets()};
 start();
 </script>
 </body>

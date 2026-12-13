@@ -1,0 +1,175 @@
+=nt7stoff|7 NT: Verbrennung, Atome, Periodensystem
+#Verbrennung und Oxidation
+Was braucht ein Feuer?|Brennstoff, Sauerstoff, Zündtemperatur|Brennstoff, Stickstoff, Wasser|Sauerstoff, Wasser, Wärme|Brennstoff, Kohlenstoffdioxid, Wärme
+Wie heißt die Reaktion eines Stoffes mit Sauerstoff?|Oxidation|Destillation|Kondensation|Filtration
+Was entsteht, wenn Eisen rostet?|Eisenoxid|Eisenwasser|reines Eisen|Kohlenstoff
+Was ist Rosten?|eine langsame (stille) Oxidation|eine schnelle Verbrennung|ein Schmelzvorgang|ein Lösevorgang
+Was braucht Eisen zum Rosten?|Sauerstoff und Wasser|nur Licht|nur Wärme|Stickstoff und Öl
+Wie ändert sich die Masse von Eisenwolle beim Verbrennen?|Sie wird größer.|Sie wird kleiner.|Sie bleibt gleich.
+?Der Sauerstoff aus der Luft kommt dazu.
+Warum wird verbrannte Eisenwolle schwerer?|Sauerstoff verbindet sich mit dem Eisen.|Wasser lagert sich an.|Ruß setzt sich ab.|Das Eisen dehnt sich aus.
+Wie viel Sauerstoff enthält die Luft ungefähr?|21 %|78 %|50 %|1 %
+Welches Gas ist am meisten in der Luft?|Stickstoff|Sauerstoff|Kohlenstoffdioxid|Wasserstoff
+Wie löschst du brennendes Fett in der Pfanne?|Deckel auf die Pfanne|Wasser hineingießen|kräftig pusten|Mehl hineinschütten
+Warum löscht eine Löschdecke das Feuer?|Sie nimmt dem Feuer den Sauerstoff.|Sie kühlt das Feuer ab.|Sie nimmt den Brennstoff weg.|Sie macht das Feuer nass.
+Wie schützt man Eisen vor Rost?|lackieren oder verzinken|nass lagern|mit Salz bestreuen|erhitzen
+Welche Nummer hat die Feuerwehr?|112|110|911|115
+Kalkwasser wird trüb. Welches Gas wurde nachgewiesen?|Kohlenstoffdioxid|Sauerstoff|Stickstoff|Wasserstoff
+Ein glimmender Span flammt auf. Welches Gas ist das?|Sauerstoff|Kohlenstoffdioxid|Stickstoff|Helium
+#Atome
+Woraus bestehen alle Stoffe?|aus Atomen|aus Zellen|aus Wasser|aus Luft
+Wie stellte sich Dalton die Atome vor?|als kleine, feste Kugeln|als Wolken|als Würfel|als Planetensystem
+Was fand Rutherford heraus?|Atome haben einen Kern und eine Hülle.|Atome sind massive Kugeln.|Atome sind unteilbar.|Atome bestehen nur aus Elektronen.
+Wo sitzt fast die ganze Masse des Atoms?|im Atomkern|in der Atomhülle|in den Elektronen|gleichmäßig verteilt
+Welche Teilchen sind im Atomkern?|Protonen und Neutronen|Elektronen und Protonen|nur Elektronen|Neutronen und Elektronen
+Welche Teilchen sind in der Atomhülle?|Elektronen|Protonen|Neutronen|Moleküle
+Welche Ladung hat ein Proton?|positiv|negativ|keine
+Welche Ladung hat ein Elektron?|negativ|positiv|keine
+Welche Ladung hat ein Neutron?|keine|positiv|negativ
+Woraus besteht die Atomhülle größtenteils?|aus leerem Raum|aus festem Metall|aus Wasser|aus Protonen
+Was ist ein Modell?|eine vereinfachte Vorstellung der Wirklichkeit|eine genaue Kopie der Wirklichkeit|ein Foto|ein Messgerät
+Warum ist ein Atom nach außen neutral?|Es hat gleich viele Protonen wie Elektronen.|Es enthält keine Ladungen.|Es hat nur Neutronen.|Der Kern ist leer.
+#Elemente und Periodensystem
+Welches Symbol hat Sauerstoff?|O|S|Sa|Ox
+Welches Symbol hat Wasserstoff?|H|W|Wa|He
+Welches Symbol hat Kohlenstoff?|C|K|Ko|Ca
+Welches Symbol hat Eisen?|Fe|E|Ei|F
+?lateinisch: Ferrum
+Welches Symbol hat Kupfer?|Cu|K|Ku|Co
+Welches Symbol hat Gold?|Au|G|Go|Ag
+Welches Element hat das Symbol Na?|Natrium|Stickstoff|Neon|Nickel
+Welches Element hat das Symbol N?|Stickstoff|Natrium|Neon|Nickel
+Was gibt die Ordnungszahl an?|die Anzahl der Protonen|die Anzahl der Neutronen|die Masse in Gramm|das Alter des Elements
+Wie heißen die senkrechten Spalten im Periodensystem?|Gruppen|Perioden|Reihen|Schalen
+Wie heißen die waagrechten Zeilen im Periodensystem?|Perioden|Gruppen|Spalten|Familien
+Welches Element ist ein Edelgas?|Helium|Sauerstoff|Chlor|Natrium
+Welches Element ist ein Halogen?|Chlor|Helium|Eisen|Natrium
+Was ist typisch für Metalle?|Sie leiten Strom und Wärme.|Sie sind durchsichtig.|Sie sind immer flüssig.|Sie leiten keine Wärme.
+Welches Metall ist bei Raumtemperatur flüssig?|Quecksilber|Eisen|Aluminium|Kupfer
+Wie reagieren Edelgase mit anderen Stoffen?|fast gar nicht|sehr heftig|nur mit Wasser|nur mit Metallen
+
+=nt7atmung|7 NT: Atmung, Herz und Blut
+#Atmung
+Wo findet der Gasaustausch statt?|in den Lungenbläschen|in der Luftröhre|im Kehlkopf|im Magen
+Welches Gas nimmt das Blut in der Lunge auf?|Sauerstoff|Kohlenstoffdioxid|Stickstoff|Wasserdampf
+Welches Gas geben wir beim Ausatmen vermehrt ab?|Kohlenstoffdioxid|Sauerstoff|Stickstoff|Helium
+Welcher Muskel ist für die Atmung besonders wichtig?|Zwerchfell|Bizeps|Wadenmuskel|Kaumuskel
+Was macht das Zwerchfell beim Einatmen?|Es zieht sich zusammen und senkt sich.|Es wölbt sich nach oben.|Es bleibt unbewegt.|Es füllt sich mit Luft.
+Welchen Weg nimmt die Luft?|Nase – Luftröhre – Bronchien – Lungenbläschen|Nase – Bronchien – Luftröhre – Lungenbläschen|Luftröhre – Nase – Bronchien – Lungenbläschen|Nase – Speiseröhre – Bronchien – Lungenbläschen
+Warum ist Atmen durch die Nase besser?|Die Luft wird gereinigt, erwärmt und befeuchtet.|Die Luft wird schneller.|Es kommt mehr Stickstoff an.|Die Lunge wird größer.
+Wie viele Lungenflügel hat der Mensch?|zwei|einen|drei|vier
+Wozu braucht der Körper Sauerstoff?|zur Energiegewinnung in den Zellen|zum Aufbau der Knochen|zum Verdauen im Magen|zum Kühlen des Blutes
+Was schädigt die Lunge besonders?|Rauchen|Wandern|Wasser trinken|Schlafen
+Was passiert mit dem Brustumfang beim Einatmen?|Er wird größer.|Er wird kleiner.|Er bleibt gleich.
+Warum gibt es so viele Lungenbläschen?|Sie bilden eine große Fläche für den Gasaustausch.|Damit die Lunge schwerer wird.|Damit mehr Blut gespeichert wird.|Damit die Luft wärmer wird.
+#Herz und Kreislauf
+Welche Aufgabe hat das Herz?|Es pumpt das Blut durch den Körper.|Es reinigt das Blut.|Es bildet neues Blut.|Es speichert Sauerstoff.
+Wie viele Hohlräume (Vorhöfe und Kammern) hat das Herz?|vier|zwei|drei|sechs
+Was machen Arterien?|Sie führen das Blut vom Herzen weg.|Sie führen das Blut zum Herzen hin.|Sie filtern das Blut.|Sie bilden Blutzellen.
+Was machen Venen?|Sie führen das Blut zum Herzen hin.|Sie führen das Blut vom Herzen weg.|Sie pumpen das Blut.|Sie bilden Blutzellen.
+Was sind Kapillaren?|die feinsten Blutgefäße|die größten Arterien|die Herzklappen|die Lungenflügel
+Wohin pumpt die rechte Herzkammer das Blut?|in die Lunge|in den Körper|in den Kopf|in die Leber
+Wohin pumpt die linke Herzkammer das Blut?|in den Körper|in die Lunge|in den rechten Vorhof|in die Venen
+Was verhindern die Herzklappen?|dass das Blut zurückfließt|dass das Herz zu schnell schlägt|dass Luft ins Herz kommt|dass das Blut gerinnt
+Was misst du beim Puls?|Herzschläge pro Minute|Atemzüge pro Minute|den Blutdruck|die Körpertemperatur
+Wie hoch ist der Ruhepuls bei Jugendlichen ungefähr?|70 bis 90 Schläge pro Minute|20 bis 30 Schläge pro Minute|150 bis 180 Schläge pro Minute|5 bis 10 Schläge pro Minute
+Was passiert mit dem Puls bei Bewegung?|Er steigt.|Er sinkt.|Er bleibt gleich.
+Warum steigt der Puls beim Sport?|Die Muskeln brauchen mehr Sauerstoff.|Das Blut wird dicker.|Die Lunge wird kleiner.|Das Herz kühlt ab.
+Wie heißt der Kreislauf zwischen Herz und Lunge?|Lungenkreislauf|Körperkreislauf|Wasserkreislauf|Nervenkreislauf
+#Blut und Gesundheit
+Welche Blutzellen transportieren Sauerstoff?|rote Blutkörperchen|weiße Blutkörperchen|Blutplättchen
+Was machen die weißen Blutkörperchen?|Sie wehren Krankheitserreger ab.|Sie transportieren Sauerstoff.|Sie verschließen Wunden.|Sie färben das Blut.
+Was machen die Blutplättchen?|Sie helfen bei der Blutgerinnung.|Sie transportieren Sauerstoff.|Sie wehren Erreger ab.|Sie transportieren Wärme.
+Wie heißt der flüssige Teil des Blutes?|Blutplasma|Lymphe|Hämoglobin|Blutzucker
+Wie viel Blut hat ein Erwachsener etwa?|5 bis 6 Liter|1 bis 2 Liter|10 bis 12 Liter|20 Liter
+Was transportiert das Blut außer Sauerstoff?|Nährstoffe, Abfallstoffe und Wärme|nur Wasser|Luft|Knochenzellen
+Was hält Herz und Kreislauf gesund?|regelmäßige Bewegung|viel Sitzen|Rauchen|wenig Schlaf
+Wie heißt der rote Blutfarbstoff?|Hämoglobin|Chlorophyll|Melanin|Insulin
+Was passiert bei einem Herzinfarkt?|Ein Herzkranzgefäß ist verstopft.|Das Herz schlägt zu langsam.|Eine Herzklappe fehlt.|Das Herz hat zu viel Blut.
+In welcher Farbe zeichnet man sauerstoffreiches Blut?|rot|blau|grün|gelb
+Welche Nummer wählst du bei einem medizinischen Notfall?|112|110|115|911
+Was gehört zu einer gesunden Lebensweise?|ausgewogen essen und genug schlafen|täglich Energydrinks trinken|nie Pausen machen|kaum trinken
+
+=nt7strom|7 NT: Elektrizität
+#Stromkreis
+Was braucht ein einfacher Stromkreis?|Stromquelle, Leitungen und ein Gerät|nur eine Lampe|nur Kabel|Lampe und Schalter ohne Stromquelle
+Wann leuchtet die Lampe?|wenn der Stromkreis geschlossen ist|wenn der Stromkreis offen ist|wenn nur ein Pol angeschlossen ist|wenn die Batterie leer ist
+Welche Aufgabe hat ein Schalter?|Er öffnet und schließt den Stromkreis.|Er erzeugt Strom.|Er speichert Strom.|Er misst die Spannung.
+Welcher Stoff leitet den Strom gut?|Kupfer|Glas|Gummi|trockenes Holz
+Welcher Stoff ist ein Nichtleiter?|Kunststoff|Eisen|Aluminium|Graphit
+Warum sind Kabel mit Kunststoff umhüllt?|Kunststoff isoliert und schützt vor Stromschlag.|Kunststoff leitet besser.|Damit das Kabel schwerer wird.|Damit der Strom schneller fließt.
+Leitet eine Bleistiftmine (Graphit) den Strom?|Ja, Graphit leitet.|Nein, Graphit isoliert.|Nur wenn sie nass ist.
+Was bewegt sich im Draht, wenn Strom fließt?|Elektronen|Protonen|Atome|Wassertropfen
+Wie sieht das Schaltzeichen der Lampe aus?|Kreis mit Kreuz|zwei parallele Striche|Rechteck|Dreieck
+Wie sieht das Schaltzeichen der Batterie aus?|ein langer und ein kurzer Strich|Kreis mit Kreuz|Kreis mit A|Zickzacklinie
+Welche Wirkung des Stroms nutzt eine Glühlampe?|Licht- und Wärmewirkung|magnetische Wirkung|chemische Wirkung
+Welche Wirkung des Stroms nutzt ein Elektromagnet?|magnetische Wirkung|Lichtwirkung|chemische Wirkung
+Leitet Leitungswasser den Strom?|Ja. Darum ist Strom im Bad gefährlich.|Nein, Wasser isoliert immer.|Nur heißes Wasser leitet.
+#Spannung und Stromstärke
+In welcher Einheit misst man die Spannung?|Volt (V)|Ampere (A)|Ohm (Ω)|Watt (W)
+In welcher Einheit misst man die Stromstärke?|Ampere (A)|Volt (V)|Ohm (Ω)|Watt (W)
+In welcher Einheit misst man den Widerstand?|Ohm (Ω)|Volt (V)|Ampere (A)|Joule (J)
+Welche Spannung hat die Steckdose?|230 V|12 V|1,5 V|1000 V
+Welche Spannung hat eine Mignon-Batterie (AA)?|1,5 V|9 V|230 V|12 V
+Mit welchem Gerät misst man die Stromstärke?|Amperemeter|Voltmeter|Thermometer|Barometer
+Mit welchem Gerät misst man die Spannung?|Voltmeter|Amperemeter|Waage|Tachometer
+Wie wird ein Amperemeter angeschlossen?|in Reihe|parallel|nur an einem Pol
+Wie wird ein Voltmeter angeschlossen?|parallel|in Reihe|nur an einem Pol
+Welches Formelzeichen hat die Spannung?|U|I|R|P
+Welches Formelzeichen hat die Stromstärke?|I|U|R|S
+Ein Draht wird länger. Was passiert mit dem Widerstand?|Er wird größer.|Er wird kleiner.|Er bleibt gleich.
+Womit dürft ihr in der Schule experimentieren?|mit Batterien und Kleinspannung|mit der Steckdose|mit Hochspannung|mit Autobatterien und Steckdosen
+#Reihen- und Parallelschaltung
+Reihenschaltung: Eine Lampe wird herausgedreht. Was passiert?|Alle Lampen gehen aus.|Die anderen leuchten weiter.|Die anderen leuchten heller.|Nichts ändert sich.
+Parallelschaltung: Eine Lampe wird herausgedreht. Was passiert?|Die anderen leuchten weiter.|Alle Lampen gehen aus.|Es gibt einen Kurzschluss.|Die Batterie ist sofort leer.
+Zwei gleiche Lampen in Reihe an einer Batterie leuchten …|dunkler als eine Lampe allein|heller als eine Lampe allein|genauso hell|gar nicht
+Zwei gleiche Lampen parallel an einer Batterie leuchten …|jede so hell wie eine Lampe allein|dunkler als eine Lampe allein|gar nicht|abwechselnd
+Wie sind die Geräte im Haushalt geschaltet?|parallel|in Reihe
+Wie ist die Stromstärke in einer Reihenschaltung?|überall gleich|vor der Lampe größer|nach der Lampe null
+Was passiert mit der Spannung in der Reihenschaltung?|Sie teilt sich auf die Lampen auf.|An jeder Lampe liegt die volle Spannung.|Sie verdoppelt sich.
+Welche Spannung liegt in der Parallelschaltung an jeder Lampe?|die volle Spannung der Quelle|die halbe Spannung|keine Spannung
+Was ist ein Kurzschluss?|Plus- und Minuspol sind direkt verbunden.|Der Stromkreis ist unterbrochen.|Die Lampe ist zu schwach.|Der Schalter ist offen.
+Was macht eine Sicherung?|Sie unterbricht bei zu großer Stromstärke.|Sie erhöht die Spannung.|Sie speichert Strom.|Sie macht Lampen heller.
+Bei einer Lichterkette gehen alle Lampen aus, wenn eine kaputt ist. Welche Schaltung?|Reihenschaltung|Parallelschaltung
+Wie viele Wege hat der Strom in einer Reihenschaltung?|einen|zwei|drei|beliebig viele
+
+=wib7|7 WiB: Geld, Verkaufen, Berufe
+#Geld und Sparen
+Was ist ein Girokonto?|ein Konto für den täglichen Zahlungsverkehr|ein Sparbuch|ein Kredit|eine Versicherung
+Was sind Zinsen?|der Preis für geliehenes Geld|eine Steuer|eine Gebühr für Bargeld|ein Rabatt
+Was sind Einnahmen?|Geld, das man bekommt|Geld, das man ausgibt|Schulden|Rechnungen
+Was sind Ausgaben?|Geld, das man ausgibt|Geld, das man bekommt|Erspartes|Zinsen
+Wozu dient ein Haushaltsplan?|Einnahmen und Ausgaben gegenüberstellen|Hausaufgaben planen|Möbel aufstellen|Zinsen berechnen
+Welche Ausgabe ist fest (jeden Monat gleich)?|Miete|Kinobesuch|Eis|Geschenk
+Welche Ausgabe ist veränderlich?|Kleidung|Miete|Handyvertrag|Versicherung
+Was bedeutet es, Schulden zu haben?|Man muss anderen Geld zurückzahlen.|Man hat viel gespart.|Man bekommt Zinsen.|Man hat ein Konto.
+Was ist ein Grundbedürfnis?|Nahrung|Spielkonsole|Markenschuhe|Kinokarte
+Warum vergleicht man Preise?|um Geld zu sparen|weil es Pflicht ist|damit alles teurer wird|um Zinsen zu bekommen
+Was ist ein Sparziel?|etwas, wofür man Geld zurücklegt|ein Bankautomat|ein Kredit|eine Steuer
+Du hast 20 € und gibst 12 € aus. Wie viel bleibt?|8 €|12 €|32 €|6 €
+#Verkaufsstand und Kalkulation
+Was sind Kosten?|alles, was man für das Produkt ausgibt|das eingenommene Geld|der Gewinn|der Preis für den Kunden
+Was ist der Umsatz?|alles Geld, das man beim Verkauf einnimmt|der Gewinn|die Kosten|der Rabatt
+Wie berechnet man den Gewinn?|Einnahmen minus Kosten|Einnahmen plus Kosten|Kosten minus Einnahmen|Preis mal Kosten
+Wann macht man Verlust?|Die Kosten sind höher als die Einnahmen.|Die Einnahmen sind höher als die Kosten.|Einnahmen und Kosten sind gleich.
+Was bedeutet Break-even?|Einnahmen und Kosten sind gleich groß.|Der Gewinn ist am höchsten.|Der Verlust ist am größten.|Der Stand ist ausverkauft.
+Ein Kuchen kostet 6 € an Zutaten und hat 12 Stücke. Kosten je Stück?|0,50 €|2 €|0,60 €|1,20 €
+Ein Stück kostet 0,50 € und wird für 1,50 € verkauft. Gewinn je Stück?|1 €|2 €|0,50 €|1,50 €
+Die Kosten sind 20 €. Ein Stück kostet 2 €. Ab wie vielen Stück ist Break-even?|10|20|5|40
+Wozu dient Werbung?|Kunden auf das Angebot aufmerksam machen|Kosten erhöhen|Preise verstecken|der Konkurrenz helfen
+Viele wollen ein Produkt, aber es gibt wenig davon. Was passiert meist mit dem Preis?|Er steigt.|Er sinkt.|Er bleibt immer gleich.
+Was ist eine Kalkulation?|den Verkaufspreis aus den Kosten berechnen|Kunden zählen|den Stand aufbauen|Werbung malen
+Was gehört zu den Kosten eines Waffelstands?|Zutaten, Servietten, Strom|der Gewinn|das Wechselgeld der Kunden|die Einnahmen
+#Berufe und Arbeitsrecht
+Was ist ein Berufsfeld?|eine Gruppe ähnlicher Berufe|ein Arbeitsplatz im Freien|ein Schulfach|ein Betrieb
+Wofür steht BiZ?|Berufsinformationszentrum|Bayerisches Internetzentrum|Betrieb in Zukunft|Büro im Zentrum
+Wo findest du das BiZ?|bei der Agentur für Arbeit|im Rathaus|in der Bank|im Finanzamt
+Was ist eine duale Ausbildung?|Lernen im Betrieb und in der Berufsschule|nur Schule|nur Betrieb|Studium an der Universität
+Was machst du bei einer Betriebserkundung?|einen Betrieb besuchen und die Arbeit beobachten|ein Jahr mitarbeiten|dort einkaufen|eine Bewerbung schreiben
+Welches Gesetz schützt Jugendliche bei der Arbeit?|Jugendarbeitsschutzgesetz|Grundgesetz|Straßenverkehrsordnung|Mietrecht
+Ab welchem Alter dürfen Kinder leichte Arbeiten wie Zeitungen austragen?|ab 13 Jahren|ab 10 Jahren|ab 16 Jahren|ab 18 Jahren
+Wie lange dürfen 13-Jährige am Tag leichte Arbeiten machen?|höchstens 2 Stunden|8 Stunden|5 Stunden|unbegrenzt
+Wie lange dürfen Schüler ab 15 im Jahr einen Ferienjob machen?|höchstens 4 Wochen|8 Wochen|12 Wochen|unbegrenzt
+Was gehört in einen Berufe-Steckbrief?|Tätigkeiten, Ausbildungsdauer, Voraussetzungen|das Lieblingsessen|der Wohnort des Chefs|die eigene Schuhgröße
+Wie lange dauert eine Ausbildung meist?|2 bis 3,5 Jahre|6 Monate|6 Jahre|10 Jahre
+Wozu dient ein Praktikum?|einen Beruf in der Praxis kennenlernen|viel Geld verdienen|die Ferien verlängern|Noten verbessern

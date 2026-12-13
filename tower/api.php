@@ -22,10 +22,16 @@ if (!is_dir($dir)) {
 
 // ---------- Fragensatz (Multiple Choice) für Wand und iPads abrufen
 function set_read($dir, $id) {
+    if (!preg_match('/^[a-z0-9]{1,24}$/', $id)) return null;
     $f = $dir . '/set_' . $id . '.php';
-    if (!preg_match('/^[a-z0-9]{1,24}$/', $id) || !file_exists($f)) return null;
-    $t = file($f);
-    $x = json_decode(isset($t[1]) ? $t[1] : '', true);
+    if (file_exists($f)) { $t = file($f); $x = json_decode(isset($t[1]) ? $t[1] : '', true); }
+    else {
+        // mitgelieferte Fragensätze liegen im Ordner sets/ (werden mit hochgeladen)
+        $b = __DIR__ . '/sets/' . $id . '.json';
+        if (!file_exists($b)) return null;
+        $x = json_decode(file_get_contents($b), true);
+        if (is_array($x)) $x['fest'] = 1;
+    }
     return is_array($x) ? $x : null;
 }
 if ($a === 'qs') {
@@ -70,11 +76,16 @@ if (strpos($a, 't_') === 0) {
     }
     if ($a === 't_sets') {
         $list = array();
-        foreach (glob($dir . '/set_*.php') as $f) {
-            $x = set_read($dir, substr(basename($f, '.php'), 4));
+        $ids = array();
+        foreach ((array)glob($dir . '/set_*.php') as $f) $ids[substr(basename($f, '.php'), 4)] = 1;
+        foreach ((array)glob(__DIR__ . '/sets/*.json') as $f) $ids[basename($f, '.json')] = 1;
+        foreach (array_keys($ids) as $sid) {
+            $x = set_read($dir, (string)$sid);
             if (!$x) continue;
             $nq = 0; foreach ($x['levels'] as $l) $nq += count($l['q']);
-            $list[] = array('id' => $x['id'], 'titel' => $x['titel'], 'nl' => count($x['levels']), 'nq' => $nq, 'zeit' => filemtime($f));
+            // fest: 1 = mitgeliefert und unverändert, 2 = mitgeliefert, aber von Ihnen geändert
+            $fest = !empty($x['fest']) ? 1 : (file_exists(__DIR__ . '/sets/' . $sid . '.json') ? 2 : 0);
+            $list[] = array('id' => $x['id'], 'titel' => $x['titel'], 'nl' => count($x['levels']), 'nq' => $nq, 'fest' => $fest);
         }
         out(array('ok' => 1, 'list' => $list));
     }
@@ -107,11 +118,11 @@ if (strpos($a, 't_') === 0) {
         }
         if ($titel === '' || !count($lv)) out(array('err' => 'leer'));
         $sid = isset($in['id']) ? (string)$in['id'] : '';
-        if (!preg_match('/^[a-z0-9]{1,24}$/', $sid) || !file_exists($dir . '/set_' . $sid . '.php')) {
+        if (!preg_match('/^[a-z0-9]{1,24}$/', $sid) || !(file_exists($dir . '/set_' . $sid . '.php') || file_exists(__DIR__ . '/sets/' . $sid . '.json'))) {
             $base = substr(preg_replace('/[^a-z0-9]/', '', strtolower(strtr($titel, array('ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'ß' => 'ss', 'Ä' => 'ae', 'Ö' => 'oe', 'Ü' => 'ue')))), 0, 16);
             if ($base === '') $base = 'satz';
             $sid = $base; $n = 2;
-            while (file_exists($dir . '/set_' . $sid . '.php')) $sid = $base . ($n++);
+            while (file_exists($dir . '/set_' . $sid . '.php') || file_exists(__DIR__ . '/sets/' . $sid . '.json')) $sid = $base . ($n++);
         }
         $src = isset($in['src']) ? substr((string)$in['src'], 0, 200000) : '';
         $js = json_encode(array('id' => $sid, 'titel' => $titel, 'levels' => $lv, 'src' => $src));

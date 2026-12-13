@@ -265,13 +265,13 @@ let edId='';
 function tab(sets){$('vAus').classList.toggle('hide',sets);$('vSets').classList.toggle('hide',!sets);$('tabA').className=sets?'sec':'';$('tabS').className=sets?'':'sec';if(sets)loadSets()}
 $('tabA').onclick=()=>tab(false);$('tabS').onclick=()=>tab(true);
 async function loadSets(){const j=await api('t_sets');if(!j.ok){start();return}
-  j.list.sort((a,b)=>a.titel.localeCompare(b.titel));
+  j.list.sort((a,b)=>a.titel.localeCompare(b.titel,'de',{numeric:true}));
   $('setList').innerHTML=j.list.length?'<div class="scroll"><table><tr><th>Titel</th><th class="c">Stufen</th><th class="c">Fragen</th><th>Wand öffnen</th><th></th></tr>'+j.list.map(x=>
     '<tr><td><b>'+esc(x.titel)+'</b></td><td class="c">'+x.nl+'</td><td class="c">'+x.nq+'</td><td><a href="wand.html?set='+x.id+'&raum=417" target="_blank">wand.html?set='+x.id+'&amp;raum=417</a></td>'+
-    '<td><button class="sec" data-ed="'+x.id+'">Bearbeiten</button> <button class="warn" data-del="'+x.id+'">Löschen</button></td></tr>').join('')+'</table></div>'
+    '<td><button class="sec" data-ed="'+x.id+'">'+(x.fest==1?'Ansehen / anpassen':'Bearbeiten')+'</button> '+(x.fest==1?'<span class="hint">mitgeliefert</span>':'<button class="warn" data-del="'+x.id+'" data-f="'+x.fest+'">'+(x.fest==2?'Zurücksetzen':'Löschen')+'</button>')+'</td></tr>').join('')+'</table></div>'
     :'<p>Noch kein Fragensatz angelegt.</p>';
   document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=async()=>{const q=await api('t_setget',{id:b.dataset.ed});if(q.ok)openEd(q.set)});
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Diesen Fragensatz löschen?'))return;await api('t_setdel',{id:b.dataset.del});loadSets()})}
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm(b.dataset.f=='2'?'Ihre Änderungen verwerfen und den mitgelieferten Satz wiederherstellen?':'Diesen Fragensatz löschen?'))return;await api('t_setdel',{id:b.dataset.del});loadSets()})}
 function openEd(set){edId=set?set.id:'';$('setEd').classList.remove('hide');$('edTitle').textContent=set?'Fragensatz bearbeiten':'Neuer Fragensatz';
   $('edName').value=set?set.titel:'';$('edText').value=set?(set.src||toText(set)):'';check();$('setEd').scrollIntoView({behavior:'smooth'})}
 function toText(set){return set.levels.map(l=>'# '+(l.boss?'Endgegner: ':'')+l.t+'\n\n'+l.q.map(q=>q.q+'\n* '+q.a[0]+'\n'+q.a.slice(1).map(a=>'- '+a).join('\n')+(q.h?'\n? '+q.h:'')).join('\n\n')).join('\n\n')}

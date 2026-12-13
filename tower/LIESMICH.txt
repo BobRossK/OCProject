@@ -48,3 +48,10 @@ In der Lehreransicht unter "Fragensätze" einen Satz anlegen (Textformat mit
 zur Wand, z. B. wand.html?set=erdkunde&raum=417. Die iPads melden sich wie
 gewohnt an (gleicher Code, gleiche QR-Codes) und zeigen dann Antwortknöpfe.
 Ohne "set=" läuft weiterhin die Mathe-Fassung.
+
+MITGELIEFERTE FRAGENSÄTZE
+-------------------------
+Im Unterordner sets liegen 17 fertige Fragensätze (7B: Deutsch, Englisch, NT,
+WiB, Informatik; NT 5; Informatik 5, 6, 8, 9). Sie erscheinen in der
+Lehreransicht unter "Fragensätze" mit dem Link zur Wand. "Ansehen / anpassen"
+speichert eine eigene Fassung, "Zurücksetzen" stellt das Original wieder her.

@@ -1,0 +1,185 @@
+=d7gram|7 Deutsch: Wortarten, Satzglieder, Zeiten
+#Wortarten
+Welche Wortart ist „schnell“?|Adjektiv|Nomen|Verb|Artikel
+Welche Wortart ist „laufen“?|Verb|Adjektiv|Nomen|Pronomen
+Welche Wortart ist „die Freiheit“?|Nomen|Verb|Adjektiv|Präposition
+Welche Wortart ist „auf“ in „auf dem Tisch“?|Präposition|Konjunktion|Artikel|Adverb
+Welche Wortart ist „weil“?|Konjunktion|Präposition|Pronomen|Adjektiv
+Welche Wortart ist „sie“ in „Sie lacht“?|Pronomen|Artikel|Nomen|Konjunktion
+Welche Wortart ist „der“ in „der Hund“?|Artikel|Adjektiv|Präposition|Verb
+Welches Wort ist ein Nomen?|Ärger|ärgerlich|ärgern|arg
+Welches Wort ist ein Adjektiv?|mutig|Mut|ermutigen|Mutprobe
+Welches Wort ist ein Verb?|bauen|Bau|baulich|Gebäude
+Woran erkennst du ein Nomen oft?|Man kann einen Artikel davorsetzen.|Es steht immer am Satzende.|Es endet immer auf -en.|Es wird immer kleingeschrieben.
+?Probiere: der, die oder das davor.
+Welche Wortart ist „gestern“?|Adverb|Adjektiv|Nomen|Verb
+Welche Wortart kann man steigern?|Adjektiv|Nomen|Artikel|Konjunktion
+?schnell, schneller, am schnellsten
+#Satzglieder
+Wie fragst du nach dem Subjekt?|Wer oder was?|Wen oder was?|Wem?|Wo?
+Wie fragst du nach dem Akkusativobjekt?|Wen oder was?|Wer oder was?|Wem?|Wann?
+Wie fragst du nach dem Dativobjekt?|Wem?|Wen oder was?|Wessen?|Wohin?
+„Der Koch schneidet das Gemüse.“ Was ist das Subjekt?|Der Koch|schneidet|das Gemüse
+„Der Koch schneidet das Gemüse.“ Was ist das Prädikat?|schneidet|Der Koch|das Gemüse
+„Lena gibt dem Hund einen Knochen.“ Was ist das Dativobjekt?|dem Hund|einen Knochen|Lena|gibt
+?Frage: Wem gibt Lena etwas?
+„Lena gibt dem Hund einen Knochen.“ Was ist das Akkusativobjekt?|einen Knochen|dem Hund|Lena|gibt
+?Frage: Wen oder was gibt Lena?
+„Am Montag schreiben wir eine Probe.“ Was ist „Am Montag“?|Zeitangabe|Ortsangabe|Subjekt|Akkusativobjekt
+„Wir treffen uns im Pausenhof.“ Was ist „im Pausenhof“?|Ortsangabe|Zeitangabe|Dativobjekt|Prädikat
+Wie findest du heraus, welche Wörter ein Satzglied bilden?|mit der Umstellprobe|mit dem Wörterbuch|durch Zählen der Silben|mit der Steigerungsprobe
+An welcher Stelle steht das Prädikat im Aussagesatz?|an zweiter Stelle|an erster Stelle|an letzter Stelle|an dritter Stelle
+„Wegen des Regens fällt das Spiel aus.“ Was ist „Wegen des Regens“?|Angabe des Grundes|Zeitangabe|Ortsangabe|Subjekt
+„Die Kinder lachen laut.“ Was ist „laut“?|Angabe der Art und Weise|Ortsangabe|Subjekt|Dativobjekt
+#Zeiten und Passiv
+Welche Zeitform ist „ich ging“?|Präteritum|Präsens|Perfekt|Futur
+Welche Zeitform ist „ich bin gegangen“?|Perfekt|Präteritum|Plusquamperfekt|Präsens
+Welche Zeitform ist „ich werde gehen“?|Futur|Präsens|Perfekt|Präteritum
+Welche Zeitform ist „ich war gegangen“?|Plusquamperfekt|Perfekt|Präteritum|Futur
+Wie heißt das Präteritum von „sie schreibt“?|sie schrieb|sie schreibte|sie hat geschrieben|sie schrob
+Wie heißt das Perfekt von „er läuft“?|er ist gelaufen|er hat gelaufen|er lief|er war gelaufen
+Wie heißt das Präteritum von „wir essen“?|wir aßen|wir essten|wir haben gegessen|wir esten
+Welcher Satz steht im Passiv?|Der Teig wird geknetet.|Der Bäcker knetet den Teig.|Der Bäcker wird kneten.|Der Bäcker hat geknetet.
+Mit welchem Hilfsverb bildest du das Passiv?|werden|haben|können|müssen
+Setze ins Passiv: „Man schneidet das Brett.“|Das Brett wird geschnitten.|Das Brett schneidet man.|Das Brett hat geschnitten.|Das Brett wird schneiden.
+In welcher Zeit schreibst du eine Vorgangsbeschreibung?|Präsens|Präteritum|Perfekt|Futur
+In welcher Zeit schreibst du meist eine Erzählung?|Präteritum|Präsens|Futur|Plusquamperfekt
+Wie heißt das Perfekt von „sie trinkt“?|sie hat getrunken|sie ist getrunken|sie trank|sie hat getrinkt
+
+=d7recht|7 Deutsch: Rechtschreibung und Komma
+#das oder dass
+„Ich hoffe, ___ du kommst.“|dass|das
+„Das Buch, ___ ich lese, ist spannend.“|das|dass
+?Kannst du „welches“ einsetzen? Dann das.
+„___ Wetter ist heute schön.“|Das|Dass
+„Sie sagt, ___ sie müde ist.“|dass|das
+„Ich weiß, ___ es stimmt.“|dass|das
+„Dort steht das Haus, ___ ich meine.“|das|dass
+„___ glaube ich nicht.“|Das|Dass
+?Kannst du „dieses“ einsetzen? Dann das.
+„Es ist schade, ___ er fehlt.“|dass|das
+Womit kannst du „das“ ersetzen?|dieses, jenes oder welches|weil|und|denn
+Welche Wortart ist „dass“?|Konjunktion|Artikel|Pronomen|Nomen
+„Er merkt, ___ ___ Fenster offen ist.“|dass das|das dass|das das|dass dass
+„Mir gefällt ___ Bild, ___ du gemalt hast.“|das … das|dass … das|das … dass|dass … dass
+#Groß oder klein
+Welche Schreibung ist richtig? (lesen)|beim Lesen|beim lesen
+?Nach „beim“ wird das Verb zum Nomen.
+Welche Schreibung ist richtig? (neu)|etwas Neues|etwas neues
+Welche Schreibung ist richtig? (Tageszeit)|heute Morgen|heute morgen|Heute morgen
+Welche Schreibung ist richtig? (Wochentag)|am Montagabend|am montagabend|am Montag abend
+Welche Schreibung ist richtig? (schwimmen)|Das Schwimmen macht Spaß.|Das schwimmen macht Spaß.|Das Schwimmen macht spaß.
+Welche Schreibung ist richtig? (morgens)|Ich gehe morgens zur Schule.|Ich gehe Morgens zur Schule.
+Welche Schreibung ist richtig? (gut)|viel Gutes|viel gutes
+Welche Schreibung ist richtig? (essen)|zum Essen|zum essen
+Welche Schreibung ist richtig? (allgemein)|im Allgemeinen|im allgemeinen
+Welche Schreibung ist richtig? (Land)|Wir fahren nach Italien.|Wir fahren nach italien.
+Welche Schreibung ist richtig? (Eis)|das italienische Eis|das Italienische Eis
+Welche Schreibung ist richtig? (Wunsch)|alles Gute|alles gute
+Welche Wörter machen aus einem Verb oft ein Nomen?|beim, zum, vom, das|und, oder, aber|ich, du, er|sehr, ganz, fast
+#Komma
+„Ich bleibe zu Hause weil ich krank bin.“ Wo fehlt das Komma?|vor „weil“|nach „weil“|nach „Ich“|Es fehlt kein Komma.
+„Wir kaufen Äpfel Birnen und Trauben.“ Wo fehlt das Komma?|nach „Äpfel“|nach „Birnen“|nach „kaufen“|Es fehlt kein Komma.
+„Ich glaube dass er recht hat.“ Wo fehlt das Komma?|vor „dass“|nach „dass“|nach „Ich“|Es fehlt kein Komma.
+„Der Hund der dort bellt gehört Tom.“ Wo fehlen Kommas?|nach „Hund“ und nach „bellt“|nur nach „Hund“|nur nach „bellt“|Es fehlt kein Komma.
+?Der eingeschobene Nebensatz wird vorn und hinten abgetrennt.
+Vor welchem Wort steht fast immer ein Komma?|weil|und|oder|sehr
+Welches Wort leitet einen Nebensatz ein?|obwohl|und|oder|heute
+Wo steht das gebeugte Verb im Nebensatz?|am Ende|an zweiter Stelle|am Anfang|in der Mitte
+„Lisa komm bitte her!“ Wo fehlt das Komma?|nach „Lisa“|nach „komm“|nach „bitte“|Es fehlt kein Komma.
+„Er rannte doch er kam zu spät.“ Wo fehlt das Komma?|vor „doch“|nach „doch“|nach „Er“|Es fehlt kein Komma.
+„Als es klingelte gingen alle hinein.“ Wo fehlt das Komma?|nach „klingelte“|nach „Als“|nach „gingen“|Es fehlt kein Komma.
+Welcher Satz ist richtig?|Ich weiß, dass du da bist.|Ich weiß dass, du da bist.|Ich, weiß dass du da bist.
+Welche wörtliche Rede ist richtig geschrieben?|Tom ruft: „Ich komme!“|Tom ruft, „Ich komme!“|Tom ruft „Ich komme“!
+„Ja das stimmt.“ Wo fehlt das Komma?|nach „Ja“|nach „das“|Es fehlt kein Komma.
+
+=e7gram|7 Englisch: Grammar
+#Simple past
+What is the simple past of “go”?|went|goed|gone|going
+What is the simple past of “see”?|saw|seed|seen|sawed
+What is the simple past of “buy”?|bought|buyed|brought|boughted
+What is the simple past of “have”?|had|haved|has|hadded
+What is the simple past of “take”?|took|taked|taken|tooked
+What is the simple past of “come”?|came|comed|come|camed
+What is the simple past of “eat”?|ate|eated|eaten|eat
+What is the simple past of “write”?|wrote|writed|written|wrotten
+Yesterday we ___ football.|played|play|plays|playing
+She ___ go to school last Monday.|didn't|doesn't|don't|wasn't
+___ you watch the film last night?|Did|Do|Does|Were
+They ___ in London last year.|were|was|are|did
+Which word tells you to use the simple past?|yesterday|tomorrow|now|next week
+#going to and present perfect
+I ___ visit my aunt next week.|am going to|is going to|are going to|going to
+She ___ going to buy a new bike.|is|am|are|be
+We ___ going to play tennis tomorrow.|are|is|am|be
+___ you going to come to the party?|Are|Is|Do|Did
+I have ___ my homework.|done|did|do|doing
+She has ___ to Scotland.|been|was|be|were
+Have you ever ___ a castle?|seen|saw|see|seeing
+He ___ never eaten sushi.|has|have|is|did
+We ___ just finished.|have|has|are|did
+What is the past participle of “go”?|gone|went|goed|going
+What is the past participle of “make”?|made|maked|make|maden
+Which sentence is correct?|I have lost my key.|I have lose my key.|I has lost my key.|I have losed my key.
+#Comparison, some and any
+What is the comparative of “big”?|bigger|more big|biger|biggest
+What is the comparative of “good”?|better|gooder|more good|best
+What is the superlative of “bad”?|worst|baddest|worse|most bad
+What is the comparative of “expensive”?|more expensive|expensiver|expensivier|most expensive
+What is the comparative of “happy”?|happier|happyer|happiest|more happier
+A car is ___ than a bike.|faster|fast|fastest|more fast
+This is the ___ film of the year.|best|better|good|goodest
+Tom is as tall ___ Ben.|as|than|like|then
+Is there ___ milk in the fridge?|any|a|many|few
+I have got ___ apples in my bag.|some|any|a|much
+We haven't got ___ money.|any|some|a|many
+You ___ wear a helmet. It's safer.|should|shouldn't|aren't|don't
+You ___ swim here. It's dangerous.|shouldn't|should|are|do
+
+=e7land|7 Englisch: UK, Ireland, Wörter
+#The UK and Ireland
+What is the capital of Scotland?|Edinburgh|Glasgow|Cardiff|Dublin
+What is the capital of Wales?|Cardiff|Swansea|Edinburgh|Belfast
+What is the capital of England?|London|Manchester|Liverpool|Oxford
+What is the capital of Northern Ireland?|Belfast|Dublin|Cardiff|Glasgow
+What is the capital of the Republic of Ireland?|Dublin|Belfast|Cork|London
+How many countries are in the UK?|four|three|two|five
+?England, Scotland, Wales, Northern Ireland
+Which country is NOT part of the UK?|the Republic of Ireland|Wales|Scotland|Northern Ireland
+What is the name of the UK flag?|Union Jack|Stars and Stripes|Maple Leaf|Tricolour
+What is the money in the UK?|pounds|euros|dollars|francs
+What is the money in the Republic of Ireland?|euros|pounds|dollars|crowns
+Which animal is on the Welsh flag?|a dragon|a lion|an eagle|a horse
+What is Loch Ness?|a lake in Scotland|a mountain in Wales|a river in England|a castle in Ireland
+Where do cars drive in the UK?|on the left|on the right
+What is a kilt?|a skirt for men in Scotland|a Welsh cake|an Irish dance|a Scottish lake
+#Words: German to English
+What is “Burg” in English?|castle|church|bridge|tower
+What is “Insel” in English?|island|lake|coast|hill
+What is “Berg” in English?|mountain|valley|river|forest
+What is “Küste” in English?|coast|cost|lake|field
+What is “Tal” in English?|valley|village|mountain|town
+What is “Dorf” in English?|village|valley|city|farm
+What is “Wetter” in English?|weather|whether|water|winter
+What is “Fähre” in English?|ferry|fairy|plane|train
+What is “Sehenswürdigkeiten” in English?|sights|lights|shops|views
+What is “Ausflug” in English?|trip|trap|street|way
+What is “Grenze” in English?|border|bridge|boarder|bottom
+What is “berühmt” in English?|famous|familiar|favourite|friendly
+What is “Hauptstadt” in English?|capital|main city|head town|high city
+What is “See” (im Land) in English?|lake|sea|see|river
+#Directions and meeting
+Wie fragst du nach dem Weg?|Excuse me, how do I get to the station?|Where goes it to the station?|Sorry, where am I the station?|How can I the station find?
+What is “Biege links ab.” in English?|Turn left.|Go left out.|Left turn you.|Bend to left.
+What is “Geh geradeaus.” in English?|Go straight on.|Go just out.|Walk direct.|Go right on.
+What is “gegenüber von” in English?|opposite|next to|behind|between
+What is “neben” in English?|next to|opposite|under|between
+What is “zwischen” in English?|between|behind|opposite|below
+What is “an der Ampel” in English?|at the traffic lights|at the lamp|on the light|by the street lamp
+What is “Überquere die Straße.” in English?|Cross the road.|Go over road.|Cross over at street.|Over the road go.
+What is “Es ist auf der rechten Seite.” in English?|It's on the right.|It's right.|It's in the right.|It's at right side.
+Wie schlägst du ein Treffen vor?|Let's meet at four o'clock.|We meet us at four clock.|Let's meeting at four.|Meet we at four?
+What is “Hast du am Samstag Zeit?” in English?|Are you free on Saturday?|Have you time at Saturday?|Are you time on Saturday?|Do you free Saturday?
+What is “Tut mir leid, ich kann nicht.” in English?|Sorry, I can't.|Sorry, I not can.|I'm sorry, I don't can.|Sorry, I can no.
+What is “halb fünf” (Uhrzeit) in English?|half past four|half past five|half to four|four and a half
+What is “Viertel vor drei” in English?|quarter to three|quarter past three|quarter before three|three less quarter

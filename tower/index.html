@@ -105,8 +105,8 @@ body.grey #panels{filter:grayscale(1) brightness(.75)}
 
 <script>
 const $=s=>document.querySelector(s);
-const NAMES=['Falke','Wolf','Luchs','Adler','Fuchs','Bär','Otter','Rabe'];
-const COLS=['#ff5d5d','#ffa53d','#ffe14d','#6de36d','#3fd6c8','#4da3ff','#a77bff','#ff6fcf'];
+const NAMES=['Falke','Wolf','Luchs','Adler','Fuchs','Bär','Otter','Rabe','Eule','Hirsch','Igel','Biber'];
+const COLS=['#ff5d5d','#ffa53d','#ffe14d','#6de36d','#3fd6c8','#4da3ff','#a77bff','#ff6fcf','#f4f4f4','#c98a4e','#c9f25a','#ff8f6b'];
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[ri(0,a.length-1)];
 const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
@@ -184,15 +184,16 @@ $('#go1').onclick=async()=>{
   const room=$('#code').value.replace(/\D/g,'');if(room.length!=3){$('#msg').textContent='Der Code hat drei Ziffern.';return}
   startMic();
   try{const j=await api('info',{room});if(j.err){$('#msg').textContent='Diesen Code gibt es gerade nicht.';return}
-    const tk=j.taken||[];
+    const tk=j.taken||[],mx=j.max||8;
+    if(QT>=mx&&QT<NAMES.length){showSlots(room,tk,mx);$('#msg').textContent='Turm '+NAMES[QT]+' gibt es nur an der großen Wand. Wählt einen freien Turm.';return}
     if(QT>=0&&QT<NAMES.length&&!tk.includes(QT)){const tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
       const r=await api('join',{room,slot:QT,tok}).catch(()=>({err:1}));
       if(!r.err){S={room,slot:QT,tok};sessionStorage.setItem('tw',JSON.stringify(S));nameStep();return}}
-    showSlots(room,tk);if(QT>=0&&QT<NAMES.length)$('#msg').textContent='Turm '+NAMES[QT]+' ist schon vergeben. Wählt einen anderen.'}catch(e){$('#msg').textContent='Keine Verbindung.'}
+    showSlots(room,tk,mx);if(QT>=0&&QT<NAMES.length)$('#msg').textContent='Turm '+NAMES[QT]+' ist schon vergeben. Wählt einen anderen.'}catch(e){$('#msg').textContent='Keine Verbindung.'}
 };
 // QR-Code vom Arbeitsblatt: index.html?c=417&t=0 füllt Code und Turm vor
 const QP=new URLSearchParams(location.search),QT=QP.has('t')?parseInt(QP.get('t')):-1;
-if(!S&&/^\d{3}$/.test(QP.get('c')||'')){$('#code').value=QP.get('c');if(QT>=0&&QT<8)$('#go1').textContent='Turm '+NAMES[QT]+' starten'}
+if(!S&&/^\d{3}$/.test(QP.get('c')||'')){$('#code').value=QP.get('c');if(QT>=0&&QT<NAMES.length)$('#go1').textContent='Turm '+NAMES[QT]+' starten'}
 /* ---------- Turm selbst benennen (mit Filter) ---------- */
 const BAD=['arsch','fick','fuck','fotz','hure','nutt','schlamp','wichs','penis','pimmel','schwanz','titt','mös','moes','muschi','sex','porn','kack','scheis','schei','piss','kotz','furz','popo','spast','mongo','behinder','opfer','nazi','hitler','heil','jude','neger','nigg','kanak','schwul','lesb','homo','gay','idiot','depp','trottel','dumm','doof','hässlich','haessl','stink','töt','toet','mord','kill','waffe','bomb','droge','kiff','sauf','bitch','shit','cock','hoden','bumse','lutsch','anal','anus','vagina','busen','nackt','kaiser','lehrer','schule','hdf','fresse','maul','hurens','missgeburt','bastard','schwein','pisser','knecht','kacke','aids','krebs','corona','isis','terror','satan','teufel','gott','allah','jesus'];
 function nameOk(v){
@@ -211,10 +212,10 @@ function nameStep(){
   $('#go3').onclick=()=>{const v=$('#nm').value.trim().replace(/\s+/g,' ');const e=nameOk(v);if(e){$('#msg').textContent=e;return}
     done(v.split(/([ \-])/).map(w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(''))};
 }
-function showSlots(room,taken){
+function showSlots(room,taken,mx){
   $('#msg').textContent='';$('#j1').style.display='none';$('#j2').style.display='block';
   const box=$('#slots');box.innerHTML='';
-  NAMES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.style.setProperty('--c',COLS[i]);b.disabled=taken.includes(i);
+  NAMES.slice(0,mx||8).forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.style.setProperty('--c',COLS[i]);b.disabled=taken.includes(i);
     b.onclick=async()=>{const tok=Math.random().toString(36).slice(2)+Date.now().toString(36);
       const j=await api('join',{room,slot:i,tok}).catch(()=>({err:1}));
       if(j.err){$('#msg').textContent='Dieser Turm ist schon vergeben.';b.disabled=true;return}

@@ -185,15 +185,17 @@ if ($a === 'w') {
         }
     }
 } else {
+    // Zahl der Türme meldet die Wand (8 oder 12)
+    $max = (isset($s['state']['n']) && (int)$s['state']['n'] === 12) ? 12 : 8;
     if ($now - $s['wt'] > 120) { $res = array('err' => 'raum'); $save = false; }
     else if ($a === 'info') {
         $taken = array();
         foreach ($s['players'] as $slot => $p) if ($now - $p['seen'] < 15) $taken[] = (int)$slot;
-        $res['taken'] = $taken; $save = false;
+        $res['taken'] = $taken; $res['max'] = $max; $save = false;
     } else {
         $slot = isset($in['slot']) ? (int)$in['slot'] : -1;
         $tok = isset($in['tok']) ? substr((string)$in['tok'], 0, 40) : '';
-        if ($slot < 0 || $slot > 7 || $tok === '') { $res = array('err' => 'platz'); $save = false; }
+        if ($slot < 0 || $slot >= $max || $tok === '') { $res = array('err' => 'platz'); $save = false; }
         else {
             $k = (string)$slot;
             $cur = isset($s['players'][$k]) ? $s['players'][$k] : null;

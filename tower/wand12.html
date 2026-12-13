@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Aufgabensturm · große Wand</title>
+<script>/* Große Wand für bis zu 12 Türme (24 Kinder). Alle Zusätze wie raum= und set= werden weitergegeben. */
+var q=location.search.replace(/^\?/,'').split('&').filter(function(p){return p&&p.indexOf('tuerme=')!==0});q.push('tuerme=12');
+location.replace('wand.html?'+q.join('&'));</script></head>
+<body style="background:#0c1a14;color:#fff;font-family:sans-serif">Weiter zur <a style="color:#ffe14d" href="wand.html?tuerme=12">großen Wand</a> …</body></html>

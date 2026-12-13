@@ -55,3 +55,16 @@ Im Unterordner sets liegen 17 fertige Fragensätze (7B: Deutsch, Englisch, NT,
 WiB, Informatik; NT 5; Informatik 5, 6, 8, 9). Sie erscheinen in der
 Lehreransicht unter "Fragensätze" mit dem Link zur Wand. "Ansehen / anpassen"
 speichert eine eigene Fassung, "Zurücksetzen" stellt das Original wieder her.
+
+GROSSE WAND FÜR 12 TÜRME (24 KINDER)
+------------------------------------
+Adresse: obergunzburg.de/tower/wand12.html?raum=417
+(gleichbedeutend: wand.html?raum=417&tuerme=12; mit Fragensatz zusätzlich &set=...)
+- Vier zusätzliche Türme: 9 Eule, 10 Hirsch, 11 Igel, 12 Biber.
+- Gleicher Code und gleiche QR-Codes wie bisher. Das Arbeitsblatt V3 hat
+  zwölf Turmseiten; an der normalen Wand die Seiten 1 bis 8 austeilen.
+- Scannt eine Gruppe an der normalen Wand Turm 9 bis 12, sagt das iPad
+  „gibt es nur an der großen Wand“ und bietet einen freien Turm an.
+- Eigene Namen ausblenden: auf das Turmschild klicken (oder Taste 1 bis 9, 0 = Turm 10).
+- Die Geister kommen mit mehr Türmen entsprechend dichter, der Endgegner
+  hat 250 Leben je Turm. Sonst gelten alle Regeln wie bei 8 Türmen.
